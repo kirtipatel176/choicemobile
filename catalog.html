@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All-Product Catalog — Choice Mobile</title>
+  <link rel="canonical" href="./phones.html">
+  <meta http-equiv="refresh" content="0;url=./phones.html#choice-mobile-catalog">
+  <link rel="icon" href="./src/assets/choice-icon.png" type="image/png">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var cat = params.get('category');
+      var map = {
+        offers: './offers.html',
+        earbuds: './earbuds.html',
+        accessories: './accessories.html',
+        home: './accessories.html?category=home#shop',
+        tvs: './tvs.html',
+        ac: './ac.html'
+      };
+      var target = map[cat] || './phones.html#choice-mobile-catalog';
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <p style="font-family:sans-serif;padding:24px;">Redirecting to <a href="./phones.html#choice-mobile-catalog">Choice Mobile Phones</a>…</p>
+</body>
+</html>

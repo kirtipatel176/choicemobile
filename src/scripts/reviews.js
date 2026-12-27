@@ -15,7 +15,7 @@ const CLIENT_REELS = [
     duration: '0:04',
     quote: '“Got $680 instant trade-in credit and my unlocked iPhone 16 Pro arrived the very next day.”',
     video: './src/assets/videos/clients/client-iphone-16-pro.mp4',
-    poster: './src/assets/videos/clients/client-iphone-16-pro.jpg',
+    poster: './src/assets/videos/clients/client-iphone-16-pro.webp',
   },
   {
     id: 'reel-galaxy-s25-ultra',
@@ -29,7 +29,7 @@ const CLIENT_REELS = [
     duration: '0:04',
     quote: '“Comparing 5 studio angles made picking Titanium Silverblue effortless. 0% APR took 2 minutes.”',
     video: './src/assets/videos/clients/client-galaxy-s25-ultra.mp4',
-    poster: './src/assets/videos/clients/client-galaxy-s25-ultra.jpg',
+    poster: './src/assets/videos/clients/client-galaxy-s25-ultra.webp',
   },
   {
     id: 'reel-pixel-9-pro',
@@ -43,7 +43,7 @@ const CLIENT_REELS = [
     duration: '0:04',
     quote: '“Zero carrier bloatware, transparent storage pricing, and instant eSIM activation out of the box.”',
     video: './src/assets/videos/clients/client-pixel-9-pro.mp4',
-    poster: './src/assets/videos/clients/client-pixel-9-pro.jpg',
+    poster: './src/assets/videos/clients/client-pixel-9-pro.webp',
   },
   {
     id: 'reel-xiaomi-15-ultra',
@@ -57,7 +57,7 @@ const CLIENT_REELS = [
     duration: '0:04',
     quote: '“Finally a US store carrying Leica-tuned Xiaomi flagships right beside Apple and Samsung.”',
     video: './src/assets/videos/clients/client-xiaomi-15-ultra.mp4',
-    poster: './src/assets/videos/clients/client-xiaomi-15-ultra.jpg',
+    poster: './src/assets/videos/clients/client-xiaomi-15-ultra.webp',
   },
   {
     id: 'reel-vivo-x200-pro',
@@ -71,7 +71,7 @@ const CLIENT_REELS = [
     duration: '0:04',
     quote: '“The 200MP ZEISS telephoto is unreal, and Choice Mobile Care+ covered me for international travel.”',
     video: './src/assets/videos/clients/client-vivo-x200-pro.mp4',
-    poster: './src/assets/videos/clients/client-vivo-x200-pro.jpg',
+    poster: './src/assets/videos/clients/client-vivo-x200-pro.webp',
   },
   {
     id: 'reel-realme-gt7-pro',
@@ -85,7 +85,7 @@ const CLIENT_REELS = [
     duration: '0:04',
     quote: '“Mars Orange looks stunning in person. Insured express delivery arrived factory sealed in 24 hours.”',
     video: './src/assets/videos/clients/client-realme-gt7-pro.mp4',
-    poster: './src/assets/videos/clients/client-realme-gt7-pro.jpg',
+    poster: './src/assets/videos/clients/client-realme-gt7-pro.webp',
   },
 ];
 
@@ -100,7 +100,7 @@ function renderReelCard(reel, index) {
           playsinline
           loop
           muted
-          preload="metadata"
+          preload="none"
         ></video>
 
         <div class="cm-reel-progress" aria-hidden="true">

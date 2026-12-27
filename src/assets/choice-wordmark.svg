@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 132" role="img" aria-label="Choice mobile">
+  <defs>
+    <linearGradient id="cm-w-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2B4BB2"/>
+      <stop offset="100%" stop-color="#182F75"/>
+    </linearGradient>
+    <linearGradient id="cm-w-red" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E44855"/>
+      <stop offset="100%" stop-color="#C62B38"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Top wordmark: "Choice" in classic editorial cobalt serif -->
+  <text x="180" y="54" text-anchor="middle"
+        font-family="Georgia, 'Playfair Display', 'Times New Roman', serif"
+        font-size="56" font-weight="700" letter-spacing="-0.8"
+        fill="url(#cm-w-blue)">Choice</text>
+
+  <!-- Bottom wordmark: "m" + (ob smiley) + "ile" -->
+  <text x="108" y="108" text-anchor="end"
+        font-family="Georgia, 'Playfair Display', 'Times New Roman', serif"
+        font-size="48" font-weight="700" letter-spacing="-0.5"
+        fill="url(#cm-w-red)">m</text>
+
+  <!-- Central iconic "ob" smiley badge -->
+  <g transform="translate(115, 62)">
+    <circle cx="32" cy="32" r="30" fill="url(#cm-w-blue)"/>
+    <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+    <circle cx="32" cy="32" r="23" fill="#FFFFFF"/>
+    <!-- "o" eye -->
+    <circle cx="23.8" cy="29.5" r="5.5" fill="none" stroke="url(#cm-w-red)" stroke-width="3.2"/>
+    <circle cx="24.2" cy="30.2" r="2" fill="#182F75"/>
+    <!-- "b" eye -->
+    <rect x="34" y="17.5" width="3.2" height="17.5" rx="1.6" fill="url(#cm-w-red)"/>
+    <circle cx="40.2" cy="29.5" r="5.5" fill="none" stroke="url(#cm-w-red)" stroke-width="3.2"/>
+    <circle cx="39.8" cy="30.2" r="2" fill="#182F75"/>
+    <!-- Smile -->
+    <path d="M21.2 40.6 Q32 48 42.8 40.6" fill="none" stroke="url(#cm-w-red)" stroke-width="3.3" stroke-linecap="round"/>
+  </g>
+
+  <text x="186" y="108" text-anchor="start"
+        font-family="Georgia, 'Playfair Display', 'Times New Roman', serif"
+        font-size="48" font-weight="700" letter-spacing="-0.5"
+        fill="url(#cm-w-red)">ile</text>
+</svg>

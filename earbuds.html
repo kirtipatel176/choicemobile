@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Earbuds — Choice Mobile</title>
   <meta name="description" content="Browse wireless earbuds from Apple, Samsung, Google, Xiaomi, Vivo, Realme, Sony, Bose and more at Choice Mobile.">
-  <link rel="icon" href="./src/assets/choice.svg">
-  <link rel="stylesheet" href="./src/styles/base.css">
-  <link rel="stylesheet" href="./src/styles/choicemobile.css">
-  <link rel="stylesheet" href="./src/styles/store.css">
-  <link rel="stylesheet" href="./src/styles/earbuds.css">
+  <link rel="canonical" href="./earbuds.html">
+  <link rel="icon" href="./src/assets/choice-icon.png" type="image/png">
+  <link rel="stylesheet" href="./src/styles/fonts.css">
+  <link rel="stylesheet" href="./src/styles/choicemobile.min.css?v=7">
+  <link rel="stylesheet" href="./src/styles/store.min.css?v=7">
+  <link rel="stylesheet" href="./src/styles/earbuds.min.css?v=7">
+  <link rel="stylesheet" href="./src/styles/catalog.min.css?v=7">
+  <link rel="stylesheet" href="./src/styles/offers.min.css?v=7">
   <script type="module" src="./src/scripts/main.js"></script>
 </head>
 <body>
@@ -19,9 +22,10 @@
       <button class="cm-icon-button cm-menu" type="button" aria-label="Main Menu" aria-controls="cm-menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
-      <a class="cm-brand-lockup" href="./index.html"><img src="./src/assets/choice.svg" width="30" height="30" alt="">Choice Mobile</a>
+      <a class="cm-brand-lockup" href="./index.html" aria-label="Choice Mobile Home"><img class="cm-brand-lockup__mascot" src="./src/assets/choice-mascot.png" alt=""><img class="cm-brand-lockup__wordmark" src="./src/assets/choice-wordmark.png" alt="Choice mobile"></a>
       <nav aria-label="Main Navigation">
         <a href="./index.html">Home</a>
+        <a href="./offers.html">Offers</a>
         <a href="./phones.html">Phones</a>
         <a href="./earbuds.html" aria-current="page">Earbuds</a>
         <a href="./accessories.html">Accessories</a>
@@ -39,8 +43,21 @@
     </div>
   </header>
   <main id="main-body" tabindex="-1" class="shop-page buds">
-    <h1>Wireless earbuds</h1>
-    <p class="audio-intro">Find your pair across 13 brands.</p>
+    <section class="buds-hero" aria-label="Wireless earbuds overview">
+      <div class="buds-hero__copy">
+        <span class="buds-hero__eyebrow">Audio · 13 Flagship Brands</span>
+        <h1>Wireless earbuds.</h1>
+        <p>Adaptive noise cancellation, spatial audio, and all-day comfort across Apple, Google, Samsung, Sony, and Bose.</p>
+        <div class="buds-hero__actions">
+          <a class="shop-button" href="#audio-shop">Shop earbuds</a>
+          <a class="shop-link" href="#compare">Compare Pixel Buds ↓</a>
+        </div>
+      </div>
+      <div class="buds-hero__visual" aria-hidden="true">
+        <img class="buds-hero__img--main" src="./src/assets/images/accessories/pro-detail.webp" srcset="./src/assets/images/accessories/pro-detail-320.webp 320w, ./src/assets/images/accessories/pro-detail-480.webp 480w, ./src/assets/images/accessories/pro-detail-768.webp 768w" sizes="(max-width: 830px) 56vw, 320px" width="320" height="256" fetchpriority="high" decoding="async" alt="">
+        <img class="buds-hero__img--sub" src="./src/assets/images/accessories/2a-detail.webp" srcset="./src/assets/images/accessories/2a-detail-320.webp 320w, ./src/assets/images/accessories/2a-detail-480.webp 480w" sizes="(max-width: 830px) 36vw, 200px" width="200" height="160" decoding="async" alt="">
+      </div>
+    </section>
     <section id="audio-shop" aria-label="Shop earbuds">
       <div class="audio-controls">
         <label>Brand
@@ -64,13 +81,13 @@
         <h2>Pixel Buds Pro 2</h2>
         <p>Adaptive audio and immersive sound.</p>
         <a class="shop-button" href="#choose-pro">Shop Pro 2</a>
-        <img src="./src/assets/images/accessories/pro-detail.webp" alt="Porcelain Pixel Buds Pro 2">
+        <img src="./src/assets/images/accessories/pro-detail.webp" srcset="./src/assets/images/accessories/pro-detail-480.webp 480w, ./src/assets/images/accessories/pro-detail-768.webp 768w" sizes="(max-width: 760px) 92vw, 460px" width="460" height="368" loading="lazy" decoding="async" alt="Porcelain Pixel Buds Pro 2">
       </article>
       <article id="2a">
         <h2>Pixel Buds 2a</h2>
         <p>Noise cancellation for everyday listening.</p>
         <a class="shop-button" href="#choose-2a">Shop 2a</a>
-        <img src="./src/assets/images/accessories/2a-detail.webp" alt="Fog Pixel Buds 2a">
+        <img src="./src/assets/images/accessories/2a-detail.webp" srcset="./src/assets/images/accessories/2a-detail-480.webp 480w, ./src/assets/images/accessories/2a-detail-768.webp 768w" sizes="(max-width: 760px) 92vw, 460px" width="460" height="368" loading="lazy" decoding="async" alt="Fog Pixel Buds 2a">
       </article>
     </section>
     <section class="buds-features">
@@ -120,17 +137,50 @@
     </aside>
   </main>
 
-  <footer class="cm-footer">
-    <strong>Choice Mobile</strong>
-    <nav aria-label="Shop Choice Mobile">
-      <a href="./phones.html">All phones</a>
-      <a href="./earbuds.html">Earbuds</a>
-      <a href="./accessories.html">Accessories</a>
-      <a href="./tvs.html">TVs</a>
-      <a href="./ac.html">Air conditioners</a>
-      <a href="./compare.html">Compare phones</a>
-      <a href="./index.html#GStore_Promise_headline">Why Choice Mobile</a>
-    </nav>
-  </footer>
+  <div class="cm-footer-wrap">
+    <footer class="cm-footer">
+      <div class="cm-footer__brand">
+        <div class="cm-footer__brand-lockup"><img class="cm-footer__mascot" src="./src/assets/choice-mascot.png" alt=""><img class="cm-footer__wordmark" src="./src/assets/choice-wordmark.png" alt="Choice mobile"></div>
+        <p class="cm-footer__tagline">Your trusted multi-brand destination for unlocked flagship smartphones, wireless audio, wearables, and smart home electronics.</p>
+        <div class="cm-footer__badges">
+          <span class="cm-footer__badge">Factory Unlocked</span>
+          <span class="cm-footer__badge">0% APR Financing</span>
+          <span class="cm-footer__badge">Choice Care+</span>
+        </div>
+      </div>
+      <div class="cm-footer__col">
+        <h3>Devices</h3>
+        <nav aria-label="Devices">
+          <a href="./phones.html">All phones</a>
+          <a href="./earbuds.html">Earbuds</a>
+          <a href="./accessories.html">Accessories</a>
+          <a href="./tvs.html">Smart TVs</a>
+          <a href="./ac.html">Air conditioners</a>
+        </nav>
+      </div>
+      <div class="cm-footer__col">
+        <h3>Offers &amp; Tools</h3>
+        <nav aria-label="Offers and Tools">
+          <a href="./offers.html">All offers &amp; bundles</a>
+          <a href="./offers.html#sec-free-gifts">Free gift deals</a>
+          <a href="./compare.html">Compare phones</a>
+          <a href="./checkout.html">Checkout</a>
+        </nav>
+      </div>
+      <div class="cm-footer__col">
+        <h3>Promise</h3>
+        <nav aria-label="Choice Mobile Promise">
+          <a href="./index.html#GStore_Promise_headline">Why Choice Mobile</a>
+          <a href="./index.html#choice-mobile-value-showcase">Choice Care+</a>
+          <a href="./offers.html#sec-exchange">Trade-in bonus</a>
+          <a href="./index.html#cm-happy-clients">Customer stories</a>
+        </nav>
+      </div>
+    </footer>
+    <div class="cm-footer__bottom">
+      <span>© 2026 <strong>Choice Mobile</strong>. All flagship devices factory-unlocked &amp; verified.</span>
+      <span>Official Multi-Brand Storefront</span>
+    </div>
+  </div>
 </body>
 </html>

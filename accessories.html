@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Accessories — Choice Mobile</title>
   <meta name="description" content="Shop magnetic chargers, phone stands, watches, bands and more at Choice Mobile.">
-  <link rel="icon" href="./src/assets/choice.svg">
-  <link rel="stylesheet" href="./src/styles/base.css">
-  <link rel="stylesheet" href="./src/styles/choicemobile.css">
-  <link rel="stylesheet" href="./src/styles/store.css">
+  <link rel="canonical" href="./accessories.html">
+  <link rel="icon" href="./src/assets/choice-icon.png" type="image/png">
+  <link rel="stylesheet" href="./src/styles/fonts.css">
+  <link rel="stylesheet" href="./src/styles/choicemobile.min.css?v=7">
+  <link rel="stylesheet" href="./src/styles/store.min.css?v=7">
+  <link rel="stylesheet" href="./src/styles/catalog.min.css?v=7">
+  <link rel="stylesheet" href="./src/styles/offers.min.css?v=7">
   <script type="module" src="./src/scripts/main.js"></script>
 </head>
 <body>
@@ -18,9 +21,10 @@
       <button class="cm-icon-button cm-menu" type="button" aria-label="Main Menu" aria-controls="cm-menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
-      <a class="cm-brand-lockup" href="./index.html"><img src="./src/assets/choice.svg" width="30" height="30" alt="">Choice Mobile</a>
+      <a class="cm-brand-lockup" href="./index.html" aria-label="Choice Mobile Home"><img class="cm-brand-lockup__mascot" src="./src/assets/choice-mascot.png" alt=""><img class="cm-brand-lockup__wordmark" src="./src/assets/choice-wordmark.png" alt="Choice mobile"></a>
       <nav aria-label="Main Navigation">
         <a href="./index.html">Home</a>
+        <a href="./offers.html">Offers</a>
         <a href="./phones.html">Phones</a>
         <a href="./earbuds.html">Earbuds</a>
         <a href="./accessories.html" aria-current="page">Accessories</a>
@@ -41,7 +45,7 @@
     <section class="magnetic-banner">
       <picture>
         <source media="(max-width: 760px)" srcset="./src/assets/images/accessories/magnetic-mobile.webp">
-        <img src="./src/assets/images/accessories/magnetic-desktop.webp" alt="A magnetic charging stand, wireless charger and ring stand on Pixel phones">
+        <img src="./src/assets/images/accessories/magnetic-desktop.webp" srcset="./src/assets/images/accessories/magnetic-desktop-768.webp 768w, ./src/assets/images/accessories/magnetic-desktop.webp 2400w" sizes="92vw" width="1280" height="386" fetchpriority="high" decoding="async" alt="A magnetic charging stand, wireless charger and ring stand on Pixel phones">
       </picture>
       <div>
         <h2>Snap on. Power up.</h2>
@@ -70,17 +74,50 @@
     </aside>
   </main>
 
-  <footer class="cm-footer">
-    <strong>Choice Mobile</strong>
-    <nav aria-label="Shop Choice Mobile">
-      <a href="./phones.html">All phones</a>
-      <a href="./earbuds.html">Earbuds</a>
-      <a href="./accessories.html">Accessories</a>
-      <a href="./tvs.html">TVs</a>
-      <a href="./ac.html">Air conditioners</a>
-      <a href="./compare.html">Compare phones</a>
-      <a href="./index.html#GStore_Promise_headline">Why Choice Mobile</a>
-    </nav>
-  </footer>
+  <div class="cm-footer-wrap">
+    <footer class="cm-footer">
+      <div class="cm-footer__brand">
+        <div class="cm-footer__brand-lockup"><img class="cm-footer__mascot" src="./src/assets/choice-mascot.png" alt=""><img class="cm-footer__wordmark" src="./src/assets/choice-wordmark.png" alt="Choice mobile"></div>
+        <p class="cm-footer__tagline">Your trusted multi-brand destination for unlocked flagship smartphones, wireless audio, wearables, and smart home electronics.</p>
+        <div class="cm-footer__badges">
+          <span class="cm-footer__badge">Factory Unlocked</span>
+          <span class="cm-footer__badge">0% APR Financing</span>
+          <span class="cm-footer__badge">Choice Care+</span>
+        </div>
+      </div>
+      <div class="cm-footer__col">
+        <h3>Devices</h3>
+        <nav aria-label="Devices">
+          <a href="./phones.html">All phones</a>
+          <a href="./earbuds.html">Earbuds</a>
+          <a href="./accessories.html">Accessories</a>
+          <a href="./tvs.html">Smart TVs</a>
+          <a href="./ac.html">Air conditioners</a>
+        </nav>
+      </div>
+      <div class="cm-footer__col">
+        <h3>Offers &amp; Tools</h3>
+        <nav aria-label="Offers and Tools">
+          <a href="./offers.html">All offers &amp; bundles</a>
+          <a href="./offers.html#sec-free-gifts">Free gift deals</a>
+          <a href="./compare.html">Compare phones</a>
+          <a href="./checkout.html">Checkout</a>
+        </nav>
+      </div>
+      <div class="cm-footer__col">
+        <h3>Promise</h3>
+        <nav aria-label="Choice Mobile Promise">
+          <a href="./index.html#GStore_Promise_headline">Why Choice Mobile</a>
+          <a href="./index.html#choice-mobile-value-showcase">Choice Care+</a>
+          <a href="./offers.html#sec-exchange">Trade-in bonus</a>
+          <a href="./index.html#cm-happy-clients">Customer stories</a>
+        </nav>
+      </div>
+    </footer>
+    <div class="cm-footer__bottom">
+      <span>© 2026 <strong>Choice Mobile</strong>. All flagship devices factory-unlocked &amp; verified.</span>
+      <span>Official Multi-Brand Storefront</span>
+    </div>
+  </div>
 </body>
 </html>

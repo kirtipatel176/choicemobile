@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offers &amp; Deals — Choice Mobile</title>
+  <meta name="description" content="Discover exceptional smartphone offers, complimentary gifts, exclusive discounts and flexible payment options at Choice Mobile.">
+  <meta property="og:title" content="More technology. More ways to save. — Choice Mobile Offers">
+  <meta property="og:description" content="Shop complimentary gift campaigns, instant discounts, exchange upgrades, and flexible EMI offers across top smartphone brands.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="./offers.html">
+  <link rel="icon" href="./src/assets/choice-icon.png" type="image/png">
+  <link rel="stylesheet" href="./src/styles/fonts.css">
+  <link rel="stylesheet" href="./src/styles/choicemobile.min.css?v=7">
+  <link rel="stylesheet" href="./src/styles/store.min.css?v=7">
+  <link rel="stylesheet" href="./src/styles/catalog.min.css?v=7">
+  <link rel="stylesheet" href="./src/styles/offers.min.css?v=7">
+  <script type="module" src="./src/scripts/main.js"></script>
+</head>
+<body>
+  <a class="cm-skip" href="#main-body">Skip to main content</a>
+  <header class="cm-header">
+    <div class="cm-navbar">
+      <button class="cm-icon-button cm-menu" type="button" aria-label="Main Menu" aria-controls="cm-menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a class="cm-brand-lockup" href="./index.html" aria-label="Choice Mobile Home"><img class="cm-brand-lockup__mascot" src="./src/assets/choice-mascot.png" alt=""><img class="cm-brand-lockup__wordmark" src="./src/assets/choice-wordmark.png" alt="Choice mobile"></a>
+      <nav aria-label="Main Navigation">
+        <a href="./index.html">Home</a>
+        <a href="./offers.html" aria-current="page">Offers</a>
+        <a href="./phones.html">Phones</a>
+        <a href="./earbuds.html">Earbuds</a>
+        <a href="./accessories.html">Accessories</a>
+        <a href="./tvs.html">TVs</a>
+        <a href="./ac.html">Air conditioners</a>
+        <a href="./compare.html">Compare phones</a>
+      </nav>
+      <button class="cm-icon-button cm-find" type="button" aria-label="Search Choice Mobile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button class="cm-icon-button" type="button" id="cm-cart-open" aria-label="Open Choice Mobile shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3"/></svg>
+        <span id="cm-cart-count" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-body" tabindex="-1" class="gs-offers-root">
+    <div id="cm-offers-app">
+      <!-- 2. Offers Page Breadcrumb -->
+      <section class="gs-container gs-offers-intro" aria-label="Breadcrumb">
+        <nav class="gs-breadcrumb" aria-label="Breadcrumb" style="margin-bottom: 0;">
+          <a href="./index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Offers</span>
+        </nav>
+      </section>
+
+      <!-- 3. Main Featured Offer Hero -->
+      <section class="gs-container" id="gs-featured-hero" aria-label="Featured Offer Hero"></section>
+
+      <!-- 4. Sticky Offer Category Navigation -->
+      <div class="gs-sticky-nav-wrap" role="navigation" aria-label="Offer Categories">
+        <div class="gs-container">
+          <div class="gs-cat-scroll" id="gs-cat-nav"></div>
+        </div>
+      </div>
+
+      <!-- 5. Complimentary Gift Offers — Priority Section -->
+      <section class="gs-container gs-section" id="sec-free-gifts" aria-labelledby="heading-free-gifts">
+        <div class="gs-section-head">
+          <span class="gs-eyebrow">Priority Gift Offers</span>
+          <h2 class="gs-section-title" id="heading-free-gifts">Buy what you love. Get a little more.</h2>
+          <p class="gs-section-desc">Purchase your favourite smartphone and enjoy exclusive complimentary gifts — priced clearly at ₹0 with verified gift values.</p>
+        </div>
+        <div class="gs-gift-grid" id="gs-gift-grid"></div>
+        <div class="gs-section-footer" id="gs-gift-toggle-host"></div>
+      </section>
+
+      <!-- 6. Multiple Complimentary Gifts -->
+      <section class="gs-container gs-section" id="sec-multi-gifts" aria-labelledby="heading-multi-gifts">
+        <div class="gs-section-head">
+          <span class="gs-eyebrow">Complete Accessory Kits</span>
+          <h2 class="gs-section-title" id="heading-multi-gifts">Everything you need. Already included.</h2>
+          <p class="gs-section-desc">Selected flagship smartphones include a multi-item accessory kit at zero additional cost.</p>
+        </div>
+        <div id="gs-multi-gift-host"></div>
+      </section>
+
+      <!-- 7 & 8. Featured Brand Offers + Shop Offers by Brand -->
+      <section class="gs-container gs-section" id="sec-brands" aria-labelledby="heading-brands">
+        <div class="gs-section-head">
+          <span class="gs-eyebrow">Featured Brand Campaigns</span>
+          <h2 class="gs-section-title" id="heading-brands">Iconic brands. Exceptional value.</h2>
+          <p class="gs-section-desc">Explore dedicated product-led promotions across Apple, Samsung, Google Pixel, OnePlus, Vivo, OPPO, Xiaomi, Redmi, Realme, Motorola, and Nothing.</p>
+        </div>
+        <div class="gs-brand-strip" id="gs-brand-strip" aria-label="Shop offers by brand"></div>
+        <div class="gs-brand-grid" id="gs-brand-grid"></div>
+        <div class="gs-section-footer" id="gs-brand-toggle-host"></div>
+      </section>
+
+      <!-- 10. Instant Discount Offers -->
+      <section class="gs-container gs-section" id="sec-instant-discounts" aria-labelledby="heading-instant">
+        <div class="gs-section-head">
+          <span class="gs-eyebrow">Direct Price Drops</span>
+          <h2 class="gs-section-title" id="heading-instant">Great devices. Even better prices.</h2>
+          <p class="gs-section-desc">Unconditional store price reductions with transparent MRP, instant discount, and validity dates.</p>
+        </div>
+        <div class="gs-instant-grid" id="gs-instant-grid"></div>
+      </section>
+
+      <!-- 11. Bank and Cashback Offers -->
+      <section class="gs-container gs-section" id="sec-bank-offers" aria-labelledby="heading-bank">
+        <div class="gs-pastel-band gs-pastel-band--blue">
+          <div class="gs-section-head">
+            <span class="gs-eyebrow" style="color:#174EA6;">Bank &amp; Card Promotions</span>
+            <h2 class="gs-section-title" id="heading-bank">Your card. Extra savings.</h2>
+            <p class="gs-section-desc" style="color:#3C4043;">We clearly separate instant checkout discounts from post-purchase statement cashback so you always know what you pay upfront.</p>
+          </div>
+          <div class="gs-bank-grid" id="gs-bank-grid"></div>
+        </div>
+      </section>
+
+      <!-- 12. Exchange and Upgrade Offers -->
+      <section class="gs-container gs-section" id="sec-exchange" aria-labelledby="heading-exchange">
+        <div class="gs-pastel-band gs-pastel-band--sage">
+          <div class="gs-calc-layout">
+            <div>
+              <span class="gs-eyebrow" style="color:var(--gs-green);">Trade-In &amp; Exchange Bonus</span>
+              <h2 class="gs-section-title" id="heading-exchange">Goodbye old phone. Hello new possibilities.</h2>
+              <p class="gs-section-desc" style="color:#3C4043;">Trade-in value is shown separately from any promotional exchange bonus. Final value is confirmed after physical device inspection.</p>
+              <div class="gs-steps-3">
+                <div class="gs-step-item"><span class="gs-step-num">1</span><div><strong>Select your old smartphone</strong><br><span style="font-size:14px;color:var(--gs-muted);">Pick brand, model, and storage tier.</span></div></div>
+                <div class="gs-step-item"><span class="gs-step-num">2</span><div><strong>Check its estimated exchange value</strong><br><span style="font-size:14px;color:var(--gs-muted);">See trade-in value + separate promotional bonus.</span></div></div>
+                <div class="gs-step-item"><span class="gs-step-num">3</span><div><strong>Upgrade to your new smartphone</strong><br><span style="font-size:14px;color:var(--gs-muted);">Complete inspection in-store or at doorstep.</span></div></div>
+              </div>
+            </div>
+            <div class="gs-calc-box" id="gs-exchange-calc"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. No-Cost EMI and Finance Offers -->
+      <section class="gs-container gs-section" id="sec-emi" aria-labelledby="heading-emi">
+        <div class="gs-pastel-band gs-pastel-band--lavender">
+          <div class="gs-calc-layout">
+            <div>
+              <span class="gs-eyebrow" style="color:#5E35B1;">Flexible Monthly Payments</span>
+              <h2 class="gs-section-title" id="heading-emi">Big upgrade. Smaller payments.</h2>
+              <p class="gs-section-desc" style="color:#3C4043;">Calculate real monthly instalments across 3 to 24 months with transparent interest, processing fees, and partner details. Zero-cost financing applies only on supported 3–9 month tenures.</p>
+            </div>
+            <div class="gs-calc-box" id="gs-emi-calc"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. Shop Offers by Budget -->
+      <section class="gs-container gs-section" id="sec-budget" aria-labelledby="heading-budget">
+        <div class="gs-section-head">
+          <span class="gs-eyebrow">Browse by Price</span>
+          <h2 class="gs-section-title" id="heading-budget">Great phones for every budget.</h2>
+          <p class="gs-section-desc">Select a price bracket to filter eligible smartphone deals immediately.</p>
+        </div>
+        <div class="gs-budget-grid" id="gs-budget-grid"></div>
+      </section>
+
+      <!-- 15. Combo and Bundle Offers -->
+      <section class="gs-container gs-section" id="sec-combos" aria-labelledby="heading-combos">
+        <div class="gs-section-head">
+          <span class="gs-eyebrow">Paid Accessory Bundles</span>
+          <h2 class="gs-section-title" id="heading-combos">Better together.</h2>
+          <p class="gs-section-desc">Curated paid combos pairing smartphones with smartwatches, earbuds, and fast chargers at bundle pricing — distinct from ₹0 complimentary gift offers.</p>
+        </div>
+        <div class="gs-combo-grid" id="gs-combo-grid"></div>
+      </section>
+
+      <!-- 16. Clearance and Limited-Stock Offers -->
+      <section class="gs-container gs-section" id="sec-clearance" aria-labelledby="heading-clearance">
+        <div class="gs-section-head">
+          <span class="gs-eyebrow">Open-Box &amp; Previous-Gen</span>
+          <h2 class="gs-section-title" id="heading-clearance">Still extraordinary. Now for less.</h2>
+          <p class="gs-section-desc">Inspected showroom units, certified refurbished phones, and previous-generation models with verified condition, warranty, and exact stock.</p>
+        </div>
+        <div class="gs-clearance-grid" id="gs-clearance-grid"></div>
+      </section>
+
+      <!-- 17. How to Claim Offers -->
+      <section class="gs-container gs-section" id="sec-claim" aria-labelledby="heading-claim">
+        <div class="gs-section-head">
+          <span class="gs-eyebrow">Simple Redemption</span>
+          <h2 class="gs-section-title" id="heading-claim">How to claim your offer.</h2>
+        </div>
+        <div class="gs-claim-grid">
+          <article class="gs-claim-card">
+            <span class="gs-step-num" style="margin-bottom:14px;">1</span>
+            <h3 style="margin:0 0 8px;font-size:20px;font-weight:500;">Choose an eligible smartphone</h3>
+            <p style="margin:0;color:var(--gs-muted);font-size:15px;">Pick your preferred model, storage tier, and colour from our active offers or budget collections.</p>
+          </article>
+          <article class="gs-claim-card">
+            <span class="gs-step-num" style="margin-bottom:14px;">2</span>
+            <h3 style="margin:0 0 8px;font-size:20px;font-weight:500;">Complete the eligible purchase</h3>
+            <p style="margin:0;color:var(--gs-muted);font-size:15px;">Review compatible bank discounts, exchange bonus, or EMI tenure, then buy online or reserve in-store.</p>
+          </article>
+          <article class="gs-claim-card">
+            <span class="gs-step-num" style="margin-bottom:14px;">3</span>
+            <h3 style="margin:0 0 8px;font-size:20px;font-weight:500;">Receive your complimentary gift</h3>
+            <p style="margin:0;color:var(--gs-muted);font-size:15px;">Your sealed brand-new gift is included on your invoice at ₹0 and delivered together or handed over at counter.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 18. Frequently Asked Questions -->
+      <section class="gs-container gs-section" id="sec-faq" aria-labelledby="heading-faq">
+        <div class="gs-section-head">
+          <span class="gs-eyebrow">Offer Policies &amp; Answers</span>
+          <h2 class="gs-section-title" id="heading-faq">Frequently asked questions.</h2>
+        </div>
+        <div class="gs-faq-list" id="gs-faq-list"></div>
+      </section>
+
+      <!-- 19. Physical Store and Customer Support -->
+      <section class="gs-container gs-section" id="sec-support" aria-labelledby="heading-support">
+        <div class="gs-support-card" id="gs-support-card"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 20. Choice Mobile Flagship Footer -->
+  <div class="cm-footer-wrap">
+    <footer class="cm-footer">
+      <div class="cm-footer__brand">
+        <div class="cm-footer__brand-lockup"><img class="cm-footer__mascot" src="./src/assets/choice-mascot.png" alt=""><img class="cm-footer__wordmark" src="./src/assets/choice-wordmark.png" alt="Choice mobile"></div>
+        <p class="cm-footer__tagline">Your trusted multi-brand destination for unlocked flagship smartphones, wireless audio, wearables, and smart home electronics.</p>
+        <div class="cm-footer__badges">
+          <span class="cm-footer__badge">Factory Unlocked</span>
+          <span class="cm-footer__badge">0% APR Financing</span>
+          <span class="cm-footer__badge">Choice Care+</span>
+        </div>
+      </div>
+      <div class="cm-footer__col">
+        <h3>Devices</h3>
+        <nav aria-label="Devices">
+          <a href="./phones.html">All phones</a>
+          <a href="./earbuds.html">Earbuds</a>
+          <a href="./accessories.html">Accessories</a>
+          <a href="./tvs.html">Smart TVs</a>
+          <a href="./ac.html">Air conditioners</a>
+        </nav>
+      </div>
+      <div class="cm-footer__col">
+        <h3>Offers &amp; Tools</h3>
+        <nav aria-label="Offers and Tools">
+          <a href="./offers.html">All offers &amp; bundles</a>
+          <a href="./popup.html">Promotional pop-ups</a>
+          <a href="./offers.html#sec-free-gifts">Free gift deals</a>
+          <a href="./compare.html">Compare phones</a>
+          <a href="./checkout.html">Checkout</a>
+        </nav>
+      </div>
+      <div class="cm-footer__col">
+        <h3>Promise</h3>
+        <nav aria-label="Choice Mobile Promise">
+          <a href="./index.html#GStore_Promise_headline">Why Choice Mobile</a>
+          <a href="./index.html#choice-mobile-value-showcase">Choice Care+</a>
+          <a href="./offers.html#sec-exchange">Trade-in bonus</a>
+          <a href="./index.html#cm-happy-clients">Customer stories</a>
+        </nav>
+      </div>
+    </footer>
+    <div class="cm-footer__bottom">
+      <span>© 2026 <strong>Choice Mobile</strong>. All flagship devices factory-unlocked &amp; verified.</span>
+      <span>Official Multi-Brand Storefront</span>
+    </div>
+  </div>
+</body>
+</html>

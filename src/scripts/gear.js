@@ -1,3 +1,6 @@
+import { openProductDetails } from './all-catalog.js';
+import { responsiveImgAttrs } from './img-utils.js';
+
 const images = './src/assets/images/accessories/';
 const colors = {
   Porcelain: '#e5d9c7', Olive: '#6c704f', Peony: '#ff83a4', Hazel: '#414544',
@@ -18,18 +21,18 @@ function earbud(model, variant) {
 
 export const gear = [
   earbud(buds[0], 'Olive'),
-  { id: 'watch', name: 'Pixel Watch 5', variant: '45mm Wi-Fi', price: 349, file: 'watch-studio.png', tags: ['wearables'] },
+  { id: 'watch', name: 'Pixel Watch 5', variant: '45mm Wi-Fi', price: 349, file: 'watch-studio.webp', tags: ['wearables'] },
   { id: 'charger', name: 'Google 45W USB-C Charger', variant: 'Porcelain', price: 29, file: 'charger-45w.webp', tags: ['charging'] },
-  { id: 'bands', name: 'Woven & Mesh Bands', variant: 'Universal', price: 49, file: 'tracker-studio.png', tags: ['wearables'] },
+  { id: 'bands', name: 'Woven & Mesh Bands', variant: 'Universal', price: 49, file: 'tracker-studio.webp', tags: ['wearables'] },
   { id: 'stand', name: 'Magnetic Charging Stand', variant: 'Porcelain', price: 69, file: 'magnetic-mobile.webp', tags: ['charging', 'magnetic'] },
   { id: 'puck', name: 'Magnetic Wireless Charger', variant: 'Fog', price: 39, file: 'magnetic-mobile.webp', tags: ['charging', 'magnetic'] },
   { id: 'ring', name: 'Magnetic Ring Stand', variant: 'Rose Gold', price: 29, file: 'magnetic-mobile.webp', tags: ['magnetic'] },
   earbud(buds[1], 'Iris'),
-  { id: 'ultra', name: 'Apple Watch Ultra 2', variant: 'Standard', price: 799, file: 'apple-watch.png', tags: ['wearables'] },
-  { id: 'edge', name: 'Fitbit Edge Band', variant: 'Coral Gold', price: 179, file: 'fitbit-edge-studio.png', tags: ['wearables'] },
-  { id: 'tag', name: 'Choice Smart Tag', variant: 'Single', price: 29, file: 'smart-tag-studio.png', tags: ['wearables'] },
-  { id: 'speaker', name: 'Smart Speaker', variant: 'Charcoal', price: 99, file: 'smart-speaker-studio.png', tags: ['home'] },
-  { id: 'streamer', name: 'TV Streamer', variant: 'Porcelain', price: 99, file: 'tv-streamer-studio.png', tags: ['home'] },
+  { id: 'ultra', name: 'Apple Watch Ultra 2', variant: 'Standard', price: 799, file: 'apple-watch.webp', tags: ['wearables'] },
+  { id: 'edge', name: 'Fitbit Edge Band', variant: 'Coral Gold', price: 179, file: 'fitbit-edge-studio.webp', tags: ['wearables'] },
+  { id: 'tag', name: 'Choice Smart Tag', variant: 'Single', price: 29, file: 'smart-tag-studio.webp', tags: ['wearables'] },
+  { id: 'speaker', name: 'Smart Speaker', variant: 'Charcoal', price: 99, file: 'smart-speaker-studio.webp', tags: ['home'] },
+  { id: 'streamer', name: 'TV Streamer', variant: 'Porcelain', price: 99, file: 'tv-streamer-studio.webp', tags: ['home'] },
 ];
 
 // Non-Pixel models use a single illustrative finish and sample USD pricing.
@@ -71,18 +74,39 @@ function initAudio(grid, add) {
       const card = document.createElement('article');
       const photo = model.photo || images + model.file;
       const title = model.finishes ? model.name : model.brand + ' ' + model.name;
+      const detailId = 'earbud-' + model.id;
+      const studioClass = model.finishes ? '' : ' cm-earbud-studio';
       card.id = 'audio-' + model.id;
+      card.className = 'cm-card cm-card--minimal cm-audio-card';
       card.dataset.brand = model.brand;
       card.innerHTML = `
-        <div class="audio-photo"><img src="${photo}" alt="${title} in ${model.variant}" width="512" height="512"></div>
-        <span>${model.brand}</span>
-        <h2>${model.name}</h2>
-        <p>${model.variant}${model.finishes ? ` · <a class="shop-link" href="#choose-${model.id}">More colors</a>` : ''}</p>
-        <div class="gear-actions">
-          <strong>$${model.price}</strong>
-          <button aria-label="Add ${title} to cart">Add to cart</button>
+        <div class="cm-card-top">
+          <span class="cm-brand-tag">${model.brand}</span>
+          <span class="cm-badge-cutout">${model.finishes ? `${model.finishes.length} Colors` : 'Wireless ANC'}</span>
+        </div>
+        <button type="button" class="cm-all-stage audio-photo${studioClass} cm-card-trigger" data-open-detail="${detailId}" aria-label="View details for ${title}">
+          <img ${responsiveImgAttrs(photo, '(max-width: 639px) 84vw, 300px')} alt="${title} in ${model.variant}" width="480" height="480">
+          <span class="cm-media-count">${model.finishes ? model.finishes.length + ' colors' : 'Studio'}</span>
+        </button>
+        <div class="cm-info">
+          <h2><button type="button" class="cm-all-title-btn" data-open-detail="${detailId}">${model.name}</button></h2>
+          <p class="cm-finish">${model.variant}${model.finishes ? ` · <a class="shop-link" href="#choose-${model.id}">More colors</a>` : ''}</p>
+        </div>
+        <div class="cm-price-row">
+          <span class="cm-price">$${model.price}</span>
+          <span class="cm-monthly">Free 2-day shipping</span>
+        </div>
+        <div class="cm-card-actions">
+          <button type="button" class="cm-btn cm-btn--outline" data-open-detail="${detailId}">View Details</button>
+          <button type="button" class="cm-btn cm-btn--primary" data-audio-add="${model.id}" aria-label="Add ${title} to cart">Add to Cart</button>
         </div>`;
-      card.querySelector('button').addEventListener('click', () => add(title, model.variant, model.price, photo));
+      card.querySelectorAll('[data-open-detail]').forEach(btn => {
+        btn.addEventListener('click', (event) => {
+          if (event.target.closest('a')) return;
+          openProductDetails(detailId, { variantLabel: model.variant });
+        });
+      });
+      card.querySelector('[data-audio-add]').addEventListener('click', () => add(title, model.variant, model.price, photo));
       grid.append(card);
     }
     filterCards();
@@ -129,12 +153,28 @@ function initAccessories(grid, add) {
     if (sort.value === 'name') products.sort((a, b) => a.name.localeCompare(b.name));
     grid.innerHTML = products.map(p => {
       const url = './earbuds.html#choose-' + p.id;
-      const photo = `<div class="gear-photo"><img src="${images + p.file}" alt=""></div>`;
-      return `<article id="gear-${p.id}">
-        ${p.finishes ? `<a href="${url}" aria-label="Explore ${p.name}">${photo}</a>` : photo}
-        <h2>${p.name}</h2>
-        ${p.finishes ? `<a class="shop-link" href="${url}">${p.variant} · More colors</a>` : `<p>${p.variant}</p>`}
-        <div class="gear-actions"><strong>$${p.price}</strong><button data-buy="${p.id}" aria-label="Add ${p.name} to cart">Add to cart</button></div>
+      const detailId = (p.finishes ? 'earbud-' : 'gear-') + p.id;
+      const tagLabel = categories[p.tags[0]] || 'Accessory';
+      const cropClass = ['stand', 'puck', 'ring'].includes(p.id) ? ` cm-crop-${p.id}` : '';
+      const photo = `<button type="button" class="cm-all-stage gear-photo${cropClass} cm-card-trigger" data-detail="${detailId}" aria-label="View details for ${p.name}"><img ${responsiveImgAttrs(images + p.file, '(max-width: 639px) 44vw, 260px')} width="480" height="480" alt="${p.name}"></button>`;
+      return `<article id="gear-${p.id}" class="cm-card cm-card--minimal cm-gear-card">
+        <div class="cm-card-top">
+          <span class="cm-brand-tag">${tagLabel}</span>
+          <span class="cm-badge-cutout">In Stock</span>
+        </div>
+        ${photo}
+        <div class="cm-info">
+          <h2><button type="button" class="cm-all-title-btn" data-detail="${detailId}">${p.name}</button></h2>
+          ${p.finishes ? `<p class="cm-finish"><a class="shop-link" href="${url}">${p.variant} · More colors</a></p>` : `<p class="cm-finish">${p.variant}</p>`}
+        </div>
+        <div class="cm-price-row">
+          <span class="cm-price">$${p.price}</span>
+          <span class="cm-monthly">${p.price >= 150 ? '0% APR available' : 'Free shipping $35+'}</span>
+        </div>
+        <div class="cm-card-actions">
+          <button type="button" class="cm-btn cm-btn--outline" data-detail="${detailId}">View Details</button>
+          <button type="button" class="cm-btn cm-btn--primary" data-buy="${p.id}" aria-label="Add ${p.name} to cart">Add to Cart</button>
+        </div>
       </article>`;
     }).join('');
   }
@@ -148,6 +188,11 @@ function initAccessories(grid, add) {
   });
   sort.addEventListener('change', render);
   grid.addEventListener('click', event => {
+    const detailBtn = event.target.closest('[data-detail]');
+    if (detailBtn) {
+      openProductDetails(detailBtn.dataset.detail);
+      return;
+    }
     const product = gear.find(p => p.id === event.target.dataset.buy);
     if (product) add(product.name, product.variant, product.price, images + product.file);
   });
@@ -165,7 +210,10 @@ function initBuds(options, add) {
         ${model.finishes.map(color => `<button style="--swatch:${colors[color]}" aria-label="${color}" title="${color}"></button>`).join('')}
       </div>
       <p aria-live="polite"></p>
-      <button class="shop-button" aria-label="Add ${model.name} to cart">Add to cart · $${model.price}</button>`;
+      <div class="cm-card-actions" style="width:100%;margin-top:8px;">
+        <button type="button" class="cm-btn cm-btn--outline" data-buds-detail="${model.id}">View Details</button>
+        <button type="button" class="cm-btn cm-btn--primary shop-button" aria-label="Add ${model.name} to cart">Add to Cart · $${model.price}</button>
+      </div>`;
     options.append(card);
     let selected;
     function choose(color) {
@@ -177,6 +225,14 @@ function initBuds(options, add) {
     }
     card.querySelector('.swatches').addEventListener('click', event => {
       if (event.target.matches('button')) choose(event.target.ariaLabel);
+    });
+    card.querySelector('[data-buds-detail]').addEventListener('click', () => {
+      openProductDetails('earbud-' + model.id, {
+        variantLabel: selected.variant,
+        onVariantChange: (_id, _idx, color) => {
+          if (color) choose(color);
+        },
+      });
     });
     card.querySelector('.shop-button').addEventListener('click', () => {
       add(model.name, selected.variant, model.price, images + selected.file);

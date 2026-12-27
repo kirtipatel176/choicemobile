@@ -1,7 +1,10 @@
 /**
- * Choice Mobile Multi-Brand Product Catalog, 5-View Transparent PNG Galleries,
- * Brand Filtering, Storage Pricing & Quick-View Modal.
+ * Choice Mobile Multi-Brand Product Catalog, Minimal Cards,
+ * Storage Pricing & Unified Full Product Details Modal.
  */
+
+import { openProductDetails } from './all-catalog.js';
+import { responsiveImgAttrs } from './img-utils.js';
 
 export const MOBILE_CATALOG = [
   {
@@ -16,11 +19,11 @@ export const MOBILE_CATALOG = [
     battery: '4,700 mAh · 27W Wired / 21W Wireless',
     prices: { '128GB': 999, '256GB': 1099, '512GB': 1219 },
     views: [
-      { label: 'Front', src: './src/assets/images/phones/google/pixel-9-pro-1-front.png' },
-      { label: 'Back', src: './src/assets/images/phones/google/pixel-9-pro-2-back.png' },
-      { label: 'Angle', src: './src/assets/images/phones/google/pixel-9-pro-3-angle.png' },
-      { label: 'Duo', src: './src/assets/images/phones/google/pixel-9-pro-4-showcase.png' },
-      { label: 'Camera', src: './src/assets/images/phones/google/pixel-9-pro-5-detail.png' },
+      { label: 'Front', src: './src/assets/images/phones/google/pixel-9-pro-1-front.webp' },
+      { label: 'Back', src: './src/assets/images/phones/google/pixel-9-pro-2-back.webp' },
+      { label: 'Angle', src: './src/assets/images/phones/google/pixel-9-pro-3-angle.webp' },
+      { label: 'Duo', src: './src/assets/images/phones/google/pixel-9-pro-4-showcase.webp' },
+      { label: 'Camera', src: './src/assets/images/phones/google/pixel-9-pro-5-detail.webp' },
     ],
   },
   {
@@ -35,11 +38,11 @@ export const MOBILE_CATALOG = [
     battery: 'Up to 27 hrs video · MagSafe 25W',
     prices: { '128GB': 999, '256GB': 1099, '512GB': 1299 },
     views: [
-      { label: 'Front', src: './src/assets/images/phones/iphone/iphone-16-pro-1-front.png' },
-      { label: 'Back', src: './src/assets/images/phones/iphone/iphone-16-pro-2-back.png' },
-      { label: 'Angle', src: './src/assets/images/phones/iphone/iphone-16-pro-3-angle.png' },
-      { label: 'Duo', src: './src/assets/images/phones/iphone/iphone-16-pro-4-showcase.png' },
-      { label: 'Camera', src: './src/assets/images/phones/iphone/iphone-16-pro-5-detail.png' },
+      { label: 'Front', src: './src/assets/images/phones/iphone/iphone-16-pro-1-front.webp' },
+      { label: 'Back', src: './src/assets/images/phones/iphone/iphone-16-pro-2-back.webp' },
+      { label: 'Angle', src: './src/assets/images/phones/iphone/iphone-16-pro-3-angle.webp' },
+      { label: 'Duo', src: './src/assets/images/phones/iphone/iphone-16-pro-4-showcase.webp' },
+      { label: 'Camera', src: './src/assets/images/phones/iphone/iphone-16-pro-5-detail.webp' },
     ],
   },
   {
@@ -54,11 +57,11 @@ export const MOBILE_CATALOG = [
     battery: '5,410 mAh · 90W HyperCharge / 80W Wireless',
     prices: { '256GB': 1099, '512GB': 1199, '1TB': 1349 },
     views: [
-      { label: 'Front', src: './src/assets/images/phones/xiaomi/xiaomi-15-ultra-1-front.png' },
-      { label: 'Angle', src: './src/assets/images/phones/xiaomi/xiaomi-15-ultra-2-back.png' },
-      { label: 'Tilt', src: './src/assets/images/phones/xiaomi/xiaomi-15-ultra-3-angle.png' },
-      { label: 'Duo', src: './src/assets/images/phones/xiaomi/xiaomi-15-ultra-4-showcase.png' },
-      { label: 'Display', src: './src/assets/images/phones/xiaomi/xiaomi-15-ultra-5-detail.png' },
+      { label: 'Front', src: './src/assets/images/phones/xiaomi/xiaomi-15-ultra-1-front.webp' },
+      { label: 'Angle', src: './src/assets/images/phones/xiaomi/xiaomi-15-ultra-2-back.webp' },
+      { label: 'Tilt', src: './src/assets/images/phones/xiaomi/xiaomi-15-ultra-3-angle.webp' },
+      { label: 'Duo', src: './src/assets/images/phones/xiaomi/xiaomi-15-ultra-4-showcase.webp' },
+      { label: 'Display', src: './src/assets/images/phones/xiaomi/xiaomi-15-ultra-5-detail.webp' },
     ],
   },
   {
@@ -73,11 +76,11 @@ export const MOBILE_CATALOG = [
     battery: '6,000 mAh · 90W FlashCharge / 30W Wireless',
     prices: { '256GB': 949, '512GB': 1049, '1TB': 1179 },
     views: [
-      { label: 'Back', src: './src/assets/images/phones/vivo/vivo-x200-pro-2-back.png' },
-      { label: 'Hero', src: './src/assets/images/phones/vivo/vivo-x200-pro-1-front.png' },
-      { label: 'Angle', src: './src/assets/images/phones/vivo/vivo-x200-pro-3-angle.png' },
-      { label: 'Duo', src: './src/assets/images/phones/vivo/vivo-x200-pro-4-showcase.png' },
-      { label: 'Camera', src: './src/assets/images/phones/vivo/vivo-x200-pro-5-detail.png' },
+      { label: 'Back', src: './src/assets/images/phones/vivo/vivo-x200-pro-2-back.webp' },
+      { label: 'Hero', src: './src/assets/images/phones/vivo/vivo-x200-pro-1-front.webp' },
+      { label: 'Angle', src: './src/assets/images/phones/vivo/vivo-x200-pro-3-angle.webp' },
+      { label: 'Duo', src: './src/assets/images/phones/vivo/vivo-x200-pro-4-showcase.webp' },
+      { label: 'Camera', src: './src/assets/images/phones/vivo/vivo-x200-pro-5-detail.webp' },
     ],
   },
   {
@@ -92,11 +95,11 @@ export const MOBILE_CATALOG = [
     battery: '6,500 mAh · 120W SuperVOOC',
     prices: { '256GB': 749, '512GB': 849, '1TB': 949 },
     views: [
-      { label: 'Front', src: './src/assets/images/phones/realme/realme-gt7-pro-1-front.png' },
-      { label: 'Back', src: './src/assets/images/phones/realme/realme-gt7-pro-2-back.png' },
-      { label: 'Angle', src: './src/assets/images/phones/realme/realme-gt7-pro-3-angle.png' },
-      { label: 'Duo', src: './src/assets/images/phones/realme/realme-gt7-pro-4-showcase.png' },
-      { label: 'Camera', src: './src/assets/images/phones/realme/realme-gt7-pro-5-detail.png' },
+      { label: 'Front', src: './src/assets/images/phones/realme/realme-gt7-pro-1-front.webp' },
+      { label: 'Back', src: './src/assets/images/phones/realme/realme-gt7-pro-2-back.webp' },
+      { label: 'Angle', src: './src/assets/images/phones/realme/realme-gt7-pro-3-angle.webp' },
+      { label: 'Duo', src: './src/assets/images/phones/realme/realme-gt7-pro-4-showcase.webp' },
+      { label: 'Camera', src: './src/assets/images/phones/realme/realme-gt7-pro-5-detail.webp' },
     ],
   },
   {
@@ -111,18 +114,18 @@ export const MOBILE_CATALOG = [
     battery: '5,000 mAh · 45W Wired / 15W Wireless',
     prices: { '256GB': 1299, '512GB': 1419, '1TB': 1659 },
     views: [
-      { label: 'Front', src: './src/assets/images/phones/samsung/galaxy-s25-ultra-1-front.png' },
-      { label: 'Back', src: './src/assets/images/phones/samsung/galaxy-s25-ultra-2-back.png' },
-      { label: 'Angle', src: './src/assets/images/phones/samsung/galaxy-s25-ultra-3-angle.png' },
-      { label: 'Duo', src: './src/assets/images/phones/samsung/galaxy-s25-ultra-4-showcase.png' },
-      { label: 'Camera', src: './src/assets/images/phones/samsung/galaxy-s25-ultra-5-detail.png' },
+      { label: 'Front', src: './src/assets/images/phones/samsung/galaxy-s25-ultra-1-front.webp' },
+      { label: 'Back', src: './src/assets/images/phones/samsung/galaxy-s25-ultra-2-back.webp' },
+      { label: 'Angle', src: './src/assets/images/phones/samsung/galaxy-s25-ultra-3-angle.webp' },
+      { label: 'Duo', src: './src/assets/images/phones/samsung/galaxy-s25-ultra-4-showcase.webp' },
+      { label: 'Camera', src: './src/assets/images/phones/samsung/galaxy-s25-ultra-5-detail.webp' },
     ],
   },
 ];
 
 export function initChoiceMobileCatalog(addToCart) {
   const root = document.getElementById('choice-mobile-catalog');
-  if (!root) return;
+  if (!root || root.dataset.catalogMode === 'all') return;
 
   const brands = ['All', ...new Set(MOBILE_CATALOG.map((p) => p.brand))];
   const params = new URLSearchParams(window.location.search);
@@ -339,33 +342,20 @@ export function initChoiceMobileCatalog(addToCart) {
         const monthly = (price / 36).toFixed(2);
 
         return `
-        <article class="cm-card" data-product-id="${p.id}">
+        <article class="cm-card cm-card--minimal" data-product-id="${p.id}">
           <div class="cm-card-top">
             <span class="cm-brand-tag">${p.brand}</span>
             <a class="cm-compare-link" href="./compare.html?left=${p.id}&amp;leftStorage=${storage}" aria-label="Compare ${p.name}">Compare →</a>
           </div>
 
-          <div class="cm-stage" data-open-modal="${p.id}" title="Click to inspect all 5 studio views">
-            <img class="cm-stage-img" src="${activeView.src}" alt="${p.name} - ${activeView.label} view" loading="lazy">
-          </div>
-
-          <div class="cm-thumbs" role="group" aria-label="${p.name} 5 angle views">
-            ${p.views
-              .map(
-                (v, idx) => `
-              <button type="button" class="cm-thumb-btn${idx === activeViewIdx ? ' is-active' : ''}" data-select-view="${p.id}:${idx}">
-                <img src="${v.src}" alt="${p.name} ${v.label}" loading="lazy">
-                <span class="cm-thumb-label">${v.label}</span>
-              </button>
-            `
-              )
-              .join('')}
+          <div class="cm-stage" data-open-modal="${p.id}" title="Click to view full details &amp; 5 studio views">
+            <img class="cm-stage-img" ${responsiveImgAttrs(activeView.src, '(max-width: 639px) 84vw, 320px')} width="480" height="480" alt="${p.name} - ${activeView.label} view">
+            <span class="cm-media-count">${p.views.length} views</span>
           </div>
 
           <div class="cm-info">
-            <h3>${p.name}</h3>
-            <p class="cm-finish">${p.finish}</p>
-            <p class="cm-specs">${p.specs}</p>
+            <h3><button type="button" class="cm-all-title-btn" data-open-modal="${p.id}">${p.name}</button></h3>
+            <p class="cm-finish">${p.finish} · ${p.display.split(' (')[0]}</p>
           </div>
 
           <div class="cm-storage-row" role="group" aria-label="Storage capacity">
@@ -380,11 +370,11 @@ export function initChoiceMobileCatalog(addToCart) {
 
           <div class="cm-price-row">
             <span class="cm-price">$${price.toLocaleString()}</span>
-            <span class="cm-monthly">or $${monthly}/mo for 36 mos</span>
+            <span class="cm-monthly">or $${monthly}/mo · 0% APR</span>
           </div>
 
           <div class="cm-card-actions">
-            <button type="button" class="cm-btn cm-btn--outline" data-open-modal="${p.id}">5-View Gallery</button>
+            <button type="button" class="cm-btn cm-btn--outline" data-open-modal="${p.id}">View Details</button>
             <button type="button" class="cm-btn cm-btn--primary" data-add-cart="${p.id}">Add to Cart</button>
           </div>
         </article>`;
@@ -448,11 +438,16 @@ export function initChoiceMobileCatalog(addToCart) {
     const modalTrigger = e.target.closest('[data-open-modal]');
     if (modalTrigger) {
       const pid = modalTrigger.dataset.openModal;
-      state.modalProductId = pid;
-      state.modalViewIdx = state.selectedView[pid] || 0;
-      renderModal();
-      modalBackdrop.classList.add('is-open');
-      modalBackdrop.setAttribute('aria-hidden', 'false');
+      openProductDetails(`phone-${pid}`, {
+        variantLabel: state.selectedStorage[pid],
+        viewIndex: state.selectedView[pid] || 0,
+        onVariantChange: (_id, _idx, label) => {
+          if (label) {
+            state.selectedStorage[pid] = label;
+            renderGrid();
+          }
+        },
+      });
       return;
     }
 

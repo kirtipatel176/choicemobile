@@ -105,10 +105,8 @@ export function initCart() {
     add(name, variant, Number(price), thumb);
   });
   checkout.addEventListener('click', () => {
-    cart = [];
-    save();
     drawer.close();
-    showToast('Demo checkout complete. No order was submitted.');
+    window.location.href = './checkout.html';
   });
   window.addEventListener('pageshow', event => {
     if (event.persisted) restore();

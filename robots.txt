@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin-offers.html
+Disallow: /checkout.html
+Disallow: /cart.html
+Disallow: /payment.html
+Disallow: /backups/
+Disallow: /scratch/
+
+Sitemap: ./sitemap.xml

@@ -1,6 +1,8 @@
-.phone-comparison { max-width: 960px; text-align: center; padding-top: 48px; }
+.phone-comparison { max-width: 960px; text-align: center; padding-top: 48px; min-height: 100vh; }
 .phone-comparison > p { color: #545b66; margin-top: 12px; }
 #phone-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 36px auto 24px; }
+#phone-pair:empty { min-height: 420px; }
+#phone-specs:empty { min-height: 480px; }
 #phone-pair section { display: flex; align-items: center; flex-direction: column; min-width: 0; }
 .phone-picker { display: flex; width: 100%; gap: 8px; }
 .phone-comparison :is(select, input, .phone-picker button) {

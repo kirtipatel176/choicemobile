@@ -1,5 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="9" fill="#0b57d0"/>
-  <rect x="9" y="5" width="14" height="22" rx="3" fill="none" stroke="white" stroke-width="2.3"/>
-  <circle cx="16" cy="23" r="1.25" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Choice Mobile emblem">
+  <defs>
+    <linearGradient id="cm-ring" x1="10%" y1="8%" x2="90%" y2="92%">
+      <stop offset="0%" stop-color="#2D4EB8"/>
+      <stop offset="55%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#152864"/>
+    </linearGradient>
+    <linearGradient id="cm-coral" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E54B58"/>
+      <stop offset="100%" stop-color="#C82D3B"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer cobalt ring -->
+  <circle cx="32" cy="32" r="30" fill="url(#cm-ring)"/>
+  <!-- Subtle inner rim highlight -->
+  <circle cx="32" cy="32" r="28.2" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+  <!-- Crisp white face disc -->
+  <circle cx="32" cy="32" r="22.8" fill="#FFFFFF"/>
+  <!-- Left eye: "o" -->
+  <circle cx="23.8" cy="29.5" r="5.6" fill="none" stroke="url(#cm-coral)" stroke-width="3.2"/>
+  <circle cx="24.2" cy="30.2" r="2.05" fill="#1E3A8A"/>
+  <!-- Right eye: "b" -->
+  <rect x="34.1" y="17.2" width="3.3" height="17.8" rx="1.65" fill="url(#cm-coral)"/>
+  <circle cx="40.2" cy="29.5" r="5.6" fill="none" stroke="url(#cm-coral)" stroke-width="3.2"/>
+  <circle cx="39.8" cy="30.2" r="2.05" fill="#1E3A8A"/>
+  <!-- Signature friendly smile -->
+  <path d="M21.2 40.6 Q32 48.2 42.8 40.6" fill="none" stroke="url(#cm-coral)" stroke-width="3.4" stroke-linecap="round"/>
 </svg>

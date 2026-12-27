@@ -1,3 +1,6 @@
+import { openProductDetails } from './all-catalog.js';
+import { responsiveImgAttrs } from './img-utils.js';
+
 // Example Choice Mobile inventory. Prices are in USD for each available size.
 export const collections = {
   tvs: {
@@ -63,29 +66,54 @@ export function initAppliances(addToCart) {
   for (const model of models) {
     const card = document.createElement('article');
     card.id = model.id;
+    card.className = 'cm-card cm-card--minimal cm-appliance-card';
     const photo = `./src/assets/images/appliances/${model.id}.webp`;
     const variants = Object.keys(model.prices);
+    const detailId = `${category}-${model.id}`;
+    const tagLabel = category === 'tvs' ? model.id.toUpperCase() + ' TV' : model.id.charAt(0).toUpperCase() + model.id.slice(1) + ' AC';
     card.innerHTML = `
-      <img src="${photo}" alt="${model.name}">
-      <h3>${model.name}</h3>
-      <p>${model.description}</p>
-      <p class="model-features">${model.features.join(' · ')}</p>
-      <div class="appliance-sizes" role="group" aria-label="${model.name} ${option.toLowerCase()}">
-        ${variants.map(size => `<button type="button">${size}</button>`).join('')}
+      <div class="cm-card-top">
+        <span class="cm-brand-tag">${tagLabel}</span>
+        <span class="cm-badge-cutout">2-Yr Warranty</span>
       </div>
-      <div class="gear-actions">
-        <strong aria-live="polite"></strong>
-        <button type="button" aria-label="Add ${model.name} to cart">Add to cart</button>
+      <button type="button" class="cm-all-stage is-scene appliance-photo cm-card-trigger" data-appliance-detail aria-label="View details for ${model.name}">
+        <img ${responsiveImgAttrs(photo, '(max-width: 639px) 86vw, 320px')} width="480" height="320" alt="${model.name}">
+        <span class="cm-media-count">${variants.length} sizes</span>
+      </button>
+      <div class="cm-info">
+        <h3><button type="button" class="cm-all-title-btn" data-appliance-detail>${model.name}</button></h3>
+        <p class="cm-finish">${model.description}</p>
+      </div>
+      <div class="appliance-sizes" role="group" aria-label="${model.name} ${option.toLowerCase()}">
+        ${variants.map(size => `<button type="button" class="cm-storage-btn">${size}</button>`).join('')}
+      </div>
+      <div class="cm-price-row">
+        <strong class="cm-price" aria-live="polite"></strong>
+        <span class="cm-monthly">0% APR · Free delivery</span>
+      </div>
+      <div class="cm-card-actions">
+        <button type="button" class="cm-btn cm-btn--outline" data-appliance-detail>View Details</button>
+        <button type="button" class="cm-btn cm-btn--primary" data-appliance-add aria-label="Add ${model.name} to cart">Add to Cart</button>
       </div>`;
     const buttons = card.querySelectorAll('.appliance-sizes button');
     let selection;
     function select(size) {
       selection = size;
       buttons.forEach(button => button.setAttribute('aria-pressed', button.textContent === size));
-      card.querySelector('strong').textContent = dollars(model.prices[size]);
+      card.querySelector('.cm-price').textContent = dollars(model.prices[size]);
     }
     buttons.forEach(button => button.addEventListener('click', () => select(button.textContent)));
-    card.querySelector('.gear-actions button').addEventListener('click', () => {
+    card.querySelectorAll('[data-appliance-detail]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openProductDetails(detailId, {
+          variantLabel: selection,
+          onVariantChange: (_id, _idx, size) => {
+            if (size) select(size);
+          },
+        });
+      });
+    });
+    card.querySelector('[data-appliance-add]').addEventListener('click', () => {
       addToCart(model.name, selection, model.prices[selection], photo);
     });
     select(variants[0]);
