@@ -154,6 +154,7 @@ function selectorMatchesHtml(sel, tokens) {
 function isLatinCoreFontFace(raw) {
   const famM = raw.match(/font-family\s*:\s*["']?([^;"']+)["']?/i);
   const fam = famM ? famM[1].trim() : '';
+  if (fam === 'Google Symbols' || fam === 'Material Icons Extended') return true;
   if (!['Google Sans', 'Google Sans Flex', 'Google Sans Display', 'Roboto'].includes(fam)) return false;
   const weightM = raw.match(/font-weight\s*:\s*([^;]+)/i);
   if (weightM) {
@@ -208,7 +209,7 @@ function minifySimpleCss(css) {
   return css
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\s+/g, ' ')
-    .replace(/\s*([{:;,}])\s*/g, '$1')
+    .replace(/\s*([{;,}])\s*/g, '$1')
     .replace(/;}/g, '}')
     .trim();
 }

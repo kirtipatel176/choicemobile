@@ -34,9 +34,9 @@ export function initComparison(addToCart) {
       <div class="comparison-photo"><img alt=""></div>
       <h2></h2>
       <p></p>
-      <select class="phone-capacity" aria-label="Storage for phone ${i + 1}"></select>
+      <div class="cm-storage-row phone-capacity" role="group" aria-label="Storage for phone ${i + 1}"></div>
       <strong></strong>
-      <button class="shop-button">Add to cart</button>`;
+      <button type="button" class="shop-button">Add to Cart</button>`;
     card.querySelector('.phone-picker select').addEventListener('change', e => {
       changePhone(i, phones.find(p => p.id === e.target.value));
     });
@@ -47,8 +47,10 @@ export function initComparison(addToCart) {
       dialog.showModal();
       search.focus();
     });
-    card.querySelector('.phone-capacity').addEventListener('change', e => {
-      selected[i].storage = e.target.value;
+    card.querySelector('.phone-capacity').addEventListener('click', e => {
+      const btn = e.target.closest('[data-cap]');
+      if (!btn) return;
+      selected[i].storage = btn.dataset.cap;
       update();
     });
     card.querySelector('.shop-button').addEventListener('click', () => {
@@ -97,8 +99,9 @@ export function initComparison(addToCart) {
       card.querySelector('h2').textContent = phone.name;
       card.querySelector('p').textContent = phone.finish;
       const capacities = card.querySelector('.phone-capacity');
-      capacities.innerHTML = Object.keys(phone.prices).map(cap => `<option>${cap}</option>`).join('');
-      capacities.value = storage;
+      capacities.innerHTML = Object.keys(phone.prices)
+        .map(cap => `<button type="button" class="cm-storage-btn${cap === storage ? ' is-active' : ''}" data-cap="${cap}" aria-pressed="${cap === storage}">${cap}</button>`)
+        .join('');
       card.querySelector('strong').textContent = dollars(price(selected[i]));
       card.querySelector('.shop-button').setAttribute('aria-label', 'Add ' + phone.name + ' to cart');
       url.searchParams.set(sides[i], phone.id);

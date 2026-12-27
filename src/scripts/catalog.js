@@ -155,50 +155,28 @@ export function initChoiceMobileCatalog(addToCart) {
   };
 
   root.innerHTML = `
-    <div class="cm-catalog-header">
-      <div>
-        <span class="cm-catalog-eyebrow">Choice Mobile · Multi-Brand Flagships</span>
-        <h2 class="cm-catalog-title">Shop every top mobile brand, unlocked.</h2>
-        <p class="cm-catalog-subtitle">Compare unlocked Google Pixel, Apple iPhone, Xiaomi, Vivo, Realme, and Samsung devices with 5 interactive views, instant trade-in credit, and 0% APR financing.</p>
-      </div>
-    </div>
-
-    <div class="cm-controls-bar">
-      <div class="cm-brand-pills" role="tablist" aria-label="Filter by mobile brand">
-        ${brands
-          .map(
-            (b) =>
-              `<button type="button" class="cm-pill${b === state.brand ? ' is-active' : ''}" data-brand="${b}">${b === 'All' ? `All Brands (${MOBILE_CATALOG.length})` : b}</button>`
-          )
-          .join('')}
-      </div>
-      <div class="cm-filter-right">
-        <input type="search" id="cm-search" class="cm-search-input" placeholder="Search model, chip, or spec..." aria-label="Search mobile phones" value="${state.search.replace(/"/g, '&quot;')}">
-        <select id="cm-price-filter" class="cm-sort-select" aria-label="Filter by price range">
-          <option value="all"${state.priceRange === 'all' ? ' selected' : ''}>All Prices</option>
-          <option value="under-900"${state.priceRange === 'under-900' ? ' selected' : ''}>Under $900</option>
-          <option value="900-1200"${state.priceRange === '900-1200' ? ' selected' : ''}>$900 – $1,200</option>
-          <option value="over-1200"${state.priceRange === 'over-1200' ? ' selected' : ''}>$1,200+</option>
-        </select>
-        <select id="cm-storage-filter" class="cm-sort-select" aria-label="Filter by storage capacity">
-          <option value="all"${state.storageFilter === 'all' ? ' selected' : ''}>All Storage</option>
-          <option value="128GB"${state.storageFilter === '128GB' ? ' selected' : ''}>128GB</option>
-          <option value="256GB"${state.storageFilter === '256GB' ? ' selected' : ''}>256GB</option>
-          <option value="512GB"${state.storageFilter === '512GB' ? ' selected' : ''}>512GB</option>
-          <option value="1TB"${state.storageFilter === '1TB' ? ' selected' : ''}>1TB</option>
-        </select>
-        <select id="cm-sort" class="cm-sort-select" aria-label="Sort phones">
+    <div class="shop-heading">
+      <h1>Phones</h1>
+      <label>Sort by
+        <select id="cm-sort" aria-label="Sort phones">
           <option value="featured"${state.sort === 'featured' ? ' selected' : ''}>Featured</option>
-          <option value="price-asc"${state.sort === 'price-asc' ? ' selected' : ''}>Price: Low to High</option>
-          <option value="price-desc"${state.sort === 'price-desc' ? ' selected' : ''}>Price: High to Low</option>
-          <option value="name-asc"${state.sort === 'name-asc' ? ' selected' : ''}>Name: A–Z</option>
+          <option value="price-asc"${state.sort === 'price-asc' ? ' selected' : ''}>Price, low to high</option>
+          <option value="price-desc"${state.sort === 'price-desc' ? ' selected' : ''}>Price, high to low</option>
+          <option value="name-asc"${state.sort === 'name-asc' ? ' selected' : ''}>Name, A–Z</option>
         </select>
-      </div>
+      </label>
     </div>
 
-    <div class="cm-results-bar" id="cm-results-bar"></div>
+    <div class="gear-filters" role="group" aria-label="Filter phones by brand">
+      ${brands
+        .map(
+          (b) =>
+            `<button type="button" data-brand="${b}" aria-pressed="${b === state.brand}">${b === 'All' ? 'All phones' : b}</button>`
+        )
+        .join('')}
+    </div>
 
-    <div class="cm-grid" id="cm-grid"></div>
+    <div class="cm-grid" id="cm-grid" aria-live="polite"></div>
   `;
 
   const overlayHost = document.createElement('div');
@@ -226,10 +204,6 @@ export function initChoiceMobileCatalog(addToCart) {
   document.body.appendChild(overlayHost);
 
   const gridEl = document.getElementById('cm-grid');
-  const resultsBarEl = document.getElementById('cm-results-bar');
-  const searchEl = document.getElementById('cm-search');
-  const priceFilterEl = document.getElementById('cm-price-filter');
-  const storageFilterEl = document.getElementById('cm-storage-filter');
   const sortEl = document.getElementById('cm-sort');
   const modalBackdrop = document.getElementById('cm-modal-backdrop');
   const modalStage = document.getElementById('cm-modal-stage');
@@ -281,46 +255,23 @@ export function initChoiceMobileCatalog(addToCart) {
     return list;
   }
 
-  function hasActiveFilters() {
-    return (
-      state.brand !== 'All' ||
-      state.search.trim() !== '' ||
-      state.priceRange !== 'all' ||
-      state.storageFilter !== 'all'
-    );
-  }
-
   function resetAllFilters() {
     state.brand = 'All';
     state.search = '';
     state.priceRange = 'all';
     state.storageFilter = 'all';
     state.sort = 'featured';
-    searchEl.value = '';
-    priceFilterEl.value = 'all';
-    storageFilterEl.value = 'all';
-    sortEl.value = 'featured';
-    root.querySelectorAll('[data-brand]').forEach((b) => b.classList.toggle('is-active', b.dataset.brand === 'All'));
+    if (sortEl) sortEl.value = 'featured';
+    root.querySelectorAll('[data-brand]').forEach((b) => {
+      const active = b.dataset.brand === 'All';
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
     renderGrid();
   }
 
   function renderGrid() {
     const items = getFilteredProducts();
-    const activeCountEl = document.getElementById('cm-hero-count');
-    if (activeCountEl) {
-      activeCountEl.textContent = `${items.length} of ${MOBILE_CATALOG.length} Models`;
-    }
-
-    if (resultsBarEl) {
-      resultsBarEl.innerHTML = `
-        <span class="cm-results-count">Showing <strong>${items.length}</strong> of ${MOBILE_CATALOG.length} unlocked smartphones</span>
-        ${
-          hasActiveFilters()
-            ? `<button type="button" class="cm-clear-btn" id="cm-clear-filters">Clear all filters</button>`
-            : ''
-        }
-      `;
-    }
 
 
     if (items.length === 0) {
@@ -414,7 +365,11 @@ export function initChoiceMobileCatalog(addToCart) {
     const brandBtn = e.target.closest('[data-brand]');
     if (brandBtn) {
       state.brand = brandBtn.dataset.brand;
-      root.querySelectorAll('[data-brand]').forEach((b) => b.classList.toggle('is-active', b === brandBtn));
+      root.querySelectorAll('[data-brand]').forEach((b) => {
+        const active = b === brandBtn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
       renderGrid();
       return;
     }
@@ -462,32 +417,12 @@ export function initChoiceMobileCatalog(addToCart) {
     }
   });
 
-  searchEl.addEventListener('input', () => {
-    state.search = searchEl.value;
-    renderGrid();
-  });
-
-  priceFilterEl.addEventListener('change', () => {
-    state.priceRange = priceFilterEl.value;
-    renderGrid();
-  });
-
-  storageFilterEl.addEventListener('change', () => {
-    state.storageFilter = storageFilterEl.value;
-    if (state.storageFilter !== 'all') {
-      MOBILE_CATALOG.forEach((p) => {
-        if (p.prices[state.storageFilter]) {
-          state.selectedStorage[p.id] = state.storageFilter;
-        }
-      });
-    }
-    renderGrid();
-  });
-
-  sortEl.addEventListener('change', () => {
-    state.sort = sortEl.value;
-    renderGrid();
-  });
+  if (sortEl) {
+    sortEl.addEventListener('change', () => {
+      state.sort = sortEl.value;
+      renderGrid();
+    });
+  }
 
   modalThumbs.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-modal-view]');
