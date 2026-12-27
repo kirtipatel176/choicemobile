@@ -56,32 +56,51 @@
       <div class="appliance-grid"></div>
     </section>
     <section id="guide" aria-labelledby="guide-heading">
-      <p class="guide-label">AC buying guide</p>
-      <h2 id="guide-heading">A cooler room, morning to night.</h2>
+      <div class="guide-header">
+        <p class="guide-label">Choice Mobile · AC Buying Guide</p>
+        <h2 id="guide-heading">Find the right cooling for every room.</h2>
+        <p class="guide-subtitle">Match your room size, sun exposure, and smart-home preferences with window, split, or dual-inverter ACs.</p>
+      </div>
       <div class="guide-layout">
         <div class="guide-scenes">
           <img src="./src/assets/images/appliances/ac.webp" alt="Soft curtains and a wall-mounted split AC" width="764" height="508" loading="lazy">
           <img src="./src/assets/images/appliances/ac-day.webp" alt="Afternoon sunlight beside a window air conditioner" width="764" height="508" loading="lazy" hidden>
           <img src="./src/assets/images/appliances/ac-night.webp" alt="A bedroom with a low-lit bedside lamp and a graphite split AC" width="764" height="508" loading="lazy" hidden>
+          <div class="guide-scene-caption">
+            <strong data-guide-caption>Room size &amp; tonnage</strong>
+            <span data-guide-badge>Step 01</span>
+          </div>
         </div>
         <div class="guide-chapters">
-          <details name="chapter" open>
-            <summary><span>01</span>Walk through the room</summary>
-            <p>Start where you spend the most time. Note where your desk, sofa or bed sits, then look for a clear path for cool air to travel without blowing directly at you.</p>
-            <p>Measure the room and ceiling height. For a split AC, ask your installer to check space for both the indoor and outdoor units.</p>
-            <a href="#split" class="shop-link">Explore split ACs →</a>
+          <details name="chapter" open data-caption="Room size &amp; tonnage" data-badge="Step 01">
+            <summary><span>01</span>Room size &amp; tonnage</summary>
+            <p>Pick 0.75–1 ton for compact bedrooms up to 120 sq ft, 1.5 ton for standard bedrooms and home offices (120–180 sq ft), and 2 ton for open living spaces.</p>
+            <div class="guide-specs">
+              <span>1–2 Ton · Inverter</span>
+              <span>Quiet airflow</span>
+              <span>Pearl white</span>
+            </div>
+            <a href="#split" class="shop-link">Explore Choice Split ACs →</a>
           </details>
-          <details name="chapter">
-            <summary><span>02</span>Notice the afternoon sun</summary>
-            <p>The room that feels comfortable over breakfast may be the hottest spot in the house by late afternoon. Note which windows get direct sun, and whether a door opens into another room.</p>
-            <p>Share those details when confirming cooling capacity with an installer. For a window unit, take the opening measurements too.</p>
-            <a href="#window" class="shop-link">Explore window ACs →</a>
+          <details name="chapter" data-caption="Window fit &amp; afternoon heat" data-badge="Step 02">
+            <summary><span>02</span>Window fit &amp; sunny rooms</summary>
+            <p>Need fast, single-unit installation without an outdoor compressor? A window AC fits standard frames and handles rooms with strong afternoon sun.</p>
+            <div class="guide-specs">
+              <span>0.75–1.5 Ton</span>
+              <span>Single-unit fit</span>
+              <span>Panel &amp; remote</span>
+            </div>
+            <a href="#window" class="shop-link">Explore Choice Window ACs →</a>
           </details>
-          <details name="chapter">
-            <summary><span>03</span>Plan for a quiet night</summary>
-            <p>A bedroom has different priorities after dark. Check the indoor noise rating at the fan speed you expect to use and look for controls you can reach without getting out of bed.</p>
-            <p>If your bedtime is predictable, choose a schedule that starts cooling before you turn in and changes when you wake.</p>
-            <a href="#smart" class="shop-link">Explore smart ACs →</a>
+          <details name="chapter" data-caption="Dual-inverter &amp; phone control" data-badge="Step 03">
+            <summary><span>03</span>Smart schedules &amp; quiet nights</summary>
+            <p>Dual-inverter compressors adjust speed continuously for lower energy bills and whisper-quiet sleep, with Wi-Fi schedules you control from your phone.</p>
+            <div class="guide-specs">
+              <span>Dual Inverter</span>
+              <span>Wi-Fi + App Control</span>
+              <span>Graphite finish</span>
+            </div>
+            <a href="#smart" class="shop-link">Explore Choice Smart Split ACs →</a>
           </details>
         </div>
       </div>

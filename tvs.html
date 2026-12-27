@@ -56,32 +56,51 @@
       <div class="appliance-grid"></div>
     </section>
     <section id="guide" aria-labelledby="guide-heading">
-      <p class="guide-label">TV buying guide</p>
-      <h2 id="guide-heading">From the first match to the last movie.</h2>
+      <div class="guide-header">
+        <p class="guide-label">Choice Mobile · TV Buying Guide</p>
+        <h2 id="guide-heading">Pick the right screen for every room.</h2>
+        <p class="guide-subtitle">Match your room size, lighting, and viewing habits with LED, QLED, or 120Hz OLED displays.</p>
+      </div>
       <div class="guide-layout">
         <div class="guide-scenes">
           <img src="./src/assets/images/appliances/tvs.webp" alt="A wall-mounted TV above a low wooden console" width="764" height="508" loading="lazy">
           <img src="./src/assets/images/appliances/tv-day.webp" alt="A bright room with daylight coming in beside the TV" width="764" height="508" loading="lazy" hidden>
           <img src="./src/assets/images/appliances/tv-night.webp" alt="A low-lit home cinema with a space scene playing" width="764" height="508" loading="lazy" hidden>
+          <div class="guide-scene-caption">
+            <strong data-guide-caption>Size &amp; viewing distance</strong>
+            <span data-guide-badge>Step 01</span>
+          </div>
         </div>
         <div class="guide-chapters">
-          <details name="chapter" open>
-            <summary><span>01</span>Start with your seat</summary>
-            <p>Before you choose a screen, sit where you usually watch. Mark the width and height of the TV on the wall with removable tape. Can you see the whole picture comfortably?</p>
-            <p>Screen sizes run from corner to corner. Check the full cabinet width and the distance between the feet before buying a stand.</p>
-            <a href="#led" class="shop-link">Shop compact TVs →</a>
+          <details name="chapter" open data-caption="Size &amp; viewing distance" data-badge="Step 01">
+            <summary><span>01</span>Size &amp; viewing distance</summary>
+            <p>Choose 32″–40″ Full HD for bedrooms and kitchens where you sit 4–6 ft away, 43″–55″ 4K for everyday lounges, and 65″–77″ for wide living rooms.</p>
+            <div class="guide-specs">
+              <span>32″–40″ · Compact</span>
+              <span>Full HD · 60 Hz</span>
+              <span>2 HDMI ports</span>
+            </div>
+            <a href="#led" class="shop-link">Shop Choice LED TVs →</a>
           </details>
-          <details name="chapter">
-            <summary><span>02</span>Watch the afternoon light</summary>
-            <p>An afternoon match can disappear behind the reflection of a bright window. Check the screen position at the time you usually watch sports, with the curtains open.</p>
-            <p>Try a position to the side of the window. For a bright lounge, look for a screen that keeps colors vivid in daylight.</p>
-            <a href="#qled" class="shop-link">Explore QLED →</a>
+          <details name="chapter" data-caption="Daytime brightness &amp; QLED color" data-badge="Step 02">
+            <summary><span>02</span>Bright rooms &amp; daytime sports</summary>
+            <p>In sunlit living rooms, higher peak brightness keeps matches, news, and movies crisp without washing out colors when the curtains are open.</p>
+            <div class="guide-specs">
+              <span>43″–65″ · 4K UHD</span>
+              <span>QLED · Vivid HDR</span>
+              <span>3 HDMI ports</span>
+            </div>
+            <a href="#qled" class="shop-link">Explore Choice QLED TVs →</a>
           </details>
-          <details name="chapter">
-            <summary><span>03</span>Settle in after dark</summary>
-            <p>When the lights go down, details in a dark scene matter. Look for the edges of a coat in shadow or the stars behind a spacecraft. An OLED screen can switch off individual pixels for deep blacks.</p>
-            <p>Count the devices you plan to connect. A console, streaming box and soundbar can each need an HDMI port.</p>
-            <a href="#oled" class="shop-link">Explore OLED →</a>
+          <details name="chapter" data-caption="Cinema contrast &amp; 120Hz gaming" data-badge="Step 03">
+            <summary><span>03</span>Cinema blacks &amp; 120Hz gaming</summary>
+            <p>Self-lit OLED pixels deliver true black levels for dark-room movies, paired with 120 Hz refresh rates and 4 HDMI ports for consoles and soundbars.</p>
+            <div class="guide-specs">
+              <span>55″–77″ · 4K OLED</span>
+              <span>120 Hz · Gaming</span>
+              <span>4 HDMI ports</span>
+            </div>
+            <a href="#oled" class="shop-link">Explore Choice OLED TVs →</a>
           </details>
         </div>
       </div>

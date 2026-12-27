@@ -65,23 +65,188 @@
 .appliance-more > div { padding: 28px 9%; }
 .appliance-more h2 { margin: 6px 0 18px; }
 
-#guide { margin-top: 94px; }
-.guide-label { font-size: 16px; font-weight: 550; color: #555e68; }
-#guide h2 { margin: 10px 0 38px; font-size: clamp(32px, 3.6vw, 50px); }
-.guide-layout { display: grid; grid-template-columns: 53% 1fr; align-items: center; gap: 5%; }
-.guide-scenes img { width: 100%; height: auto; aspect-ratio: 1.48; object-fit: cover; border-radius: 28px; }
-.guide-scenes img:not([hidden]) { display: block; }
-.guide-chapters details { border-top: 1px solid #dddfe3; padding: 20px 0; }
-.guide-chapters details:last-child { border-bottom: 1px solid #dddfe3; }
-.guide-chapters summary {
-  display: flex; gap: 16px; align-items: center; cursor: pointer; font-size: clamp(19px, 1.7vw, 25px);
-  font-weight: 550; line-height: 1.25; letter-spacing: -.025em; list-style: none;
+#guide {
+  margin-top: 88px;
+  padding: clamp(24px, 4vw, 48px);
+  background: #f8f9fa;
+  border: 1px solid #e8eaed;
+  border-radius: 32px;
 }
-.guide-chapters summary::-webkit-details-marker { display: none; }
-.guide-chapters summary::after { content: '+'; margin-left: auto; font-weight: 400; }
-.guide-chapters [open] summary::after { content: '−'; }
-.guide-chapters summary span { font-size: 15px; font-weight: 500; color: #596471; }
-.guide-chapters p { color: #50555d; margin: 14px 0; line-height: 1.55; }
+.guide-header {
+  max-width: 680px;
+  margin-bottom: 34px;
+}
+.guide-label {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: #e8f0fe;
+  color: #1967d2;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#guide h2 {
+  margin: 12px 0 10px;
+  font-size: clamp(28px, 3.2vw, 44px);
+}
+.guide-subtitle {
+  color: #53575e;
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.55;
+}
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+.guide-scenes {
+  position: sticky;
+  top: 92px;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e8eaed;
+  border-radius: 26px;
+  padding: 12px;
+  box-shadow: 0 12px 30px rgba(32, 33, 36, 0.07);
+}
+.guide-scenes img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.48;
+  object-fit: cover;
+  border-radius: 18px;
+}
+.guide-scenes img:not([hidden]) {
+  display: block;
+}
+.guide-scene-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 14px 10px 6px;
+  font-size: 14px;
+  font-weight: 550;
+  color: #202124;
+}
+.guide-scene-caption span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1967d2;
+  background: #e8f0fe;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+.guide-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.guide-chapters details {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e8eaed;
+  border-radius: 20px;
+  padding: 18px 22px;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.guide-chapters details[open] {
+  border-color: #1967d2;
+  box-shadow: 0 10px 26px rgba(25, 103, 210, 0.1);
+}
+.guide-chapters summary {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  cursor: pointer;
+  font-size: clamp(18px, 1.55vw, 22px);
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  list-style: none;
+  color: #202124;
+}
+.guide-chapters summary::-webkit-details-marker {
+  display: none;
+}
+.guide-chapters summary::after {
+  content: '+';
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f1f3f4;
+  color: #3c4043;
+  font-size: 18px;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+.guide-chapters [open] summary::after {
+  content: '−';
+  background: #e8f0fe;
+  color: #1967d2;
+}
+.guide-chapters summary span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 9999px;
+  background: #f1f3f4;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5f6368;
+  flex-shrink: 0;
+}
+.guide-chapters [open] summary span {
+  background: #1967d2;
+  color: #ffffff;
+}
+.guide-chapters p {
+  color: #50555d;
+  margin: 14px 0 12px;
+  line-height: 1.58;
+  font-size: 15px;
+}
+.guide-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.guide-specs span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3c4043;
+  background: #f1f3f4;
+  padding: 5px 11px;
+  border-radius: 9999px;
+}
+.guide-chapters .shop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: #e8f0fe;
+  color: #1967d2;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.guide-chapters .shop-link:hover {
+  background: #d2e3fc;
+  text-decoration: none;
+}
 @media (max-width: 1000px) {
   .appliance-hero { min-height: 320px; }
   .appliance-hero > div { margin-left: 8%; width: 88%; padding-block: 24px; }
@@ -89,7 +254,7 @@
   .appliance-grid { gap: 16px; }
   .appliance-sizes { gap: 4px; }
   .appliance-sizes button { padding: 8px 9px; }
-  .guide-layout { grid-template-columns: 46% 1fr; gap: 4%; }
+  .guide-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
 }
 @media (max-width: 830px) {
   .appliance-hero { display: flex; flex-direction: column-reverse; text-align: center; border-radius: 24px; }
@@ -100,11 +265,12 @@
   [data-collection="ac"] .appliance-hero img { object-position: 93%; }
   .appliance-actions { justify-content: center; margin-top: 20px; gap: 18px; }
   .appliance-actions .shop-button { padding: 10px 16px; }
-  .guide-layout { grid-template-columns: 100%; gap: 24px; }
-  #guide { margin-top: 56px; }
-  #guide h2 { margin-bottom: 22px; }
-  .guide-chapters details { padding: 18px 0; }
-  .guide-scenes img { border-radius: 20px; }
+  .guide-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .guide-scenes { position: static; padding: 10px; border-radius: 22px; }
+  #guide { margin-top: 56px; padding: 22px 16px; border-radius: 24px; }
+  .guide-header { margin-bottom: 22px; }
+  .guide-chapters details { padding: 16px; border-radius: 16px; }
+  .guide-scenes img { border-radius: 16px; }
 }
 @media (max-width: 760px) {
   .appliance-grid { grid-template-columns: 1fr; gap: 38px; margin-top: 20px; }

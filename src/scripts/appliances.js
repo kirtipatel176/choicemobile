@@ -94,10 +94,14 @@ export function initAppliances(addToCart) {
 
   const scenes = root.querySelectorAll('.guide-scenes img');
   const chapters = root.querySelectorAll('.guide-chapters details');
+  const captionEl = root.querySelector('[data-guide-caption]');
+  const badgeEl = root.querySelector('[data-guide-badge]');
   chapters.forEach((chapter, index) => {
     chapter.addEventListener('toggle', () => {
       if (!chapter.open) return;
       scenes.forEach((scene, i) => { scene.hidden = i !== index; });
+      if (captionEl && chapter.dataset.caption) captionEl.textContent = chapter.dataset.caption;
+      if (badgeEl && chapter.dataset.badge) badgeEl.textContent = chapter.dataset.badge;
       chapters.forEach(other => {
         if (other !== chapter) other.open = false;
       });
