@@ -1,0 +1,32 @@
+.buds .audio-intro { color: #525860; font-size: 18px; margin-top: 14px; }
+.audio-controls { margin: 40px 0 26px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; text-align: left; }
+.audio-controls label { font-size: 14px; font-weight: 500; }
+.audio-controls select {
+  border: 1px solid #c8ccd2; border-radius: 26px; padding: 10px 14px; margin-left: 8px;
+  color: var(--ink); background: white;
+}
+.audio-controls .shop-link { margin-left: auto; font-size: 15px; }
+#audio-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 42px 22px; text-align: left; }
+#audio-grid article:not([hidden]) { display: flex; flex-direction: column; }
+.audio-photo {
+  border-radius: 22px; overflow: hidden; display: grid; place-items: center; background: #e9e9eb;
+  aspect-ratio: 1.1; margin-bottom: 18px;
+}
+.audio-photo img { width: 92%; height: auto; }
+#audio-grid article > span { font-size: 14px; color: #535860; }
+#audio-grid h2 { font-size: clamp(19px, 1.6vw, 23px); margin: 6px 0; letter-spacing: -.02em; }
+#audio-grid p { font-size: 14px; color: #535860; margin-bottom: 16px; }
+#audio-grid :target .audio-photo { outline: 2px solid var(--blue); outline-offset: 3px; }
+.buds .audio-spotlight { margin: 88px auto 36px; }
+@media (max-width: 980px) {
+  #audio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .audio-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; gap: 14px; }
+  .audio-controls select { display: block; margin: 6px 0 0; width: 100%; padding-inline: 10px; }
+  .audio-controls .shop-link { margin: auto; grid-column: 1 / -1; }
+  #audio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; }
+  .audio-photo { border-radius: 16px; margin-bottom: 12px; }
+  .buds .audio-spotlight { margin: 58px auto 24px; }
+  #audio-grid .gear-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessories — Choice Mobile</title>
+  <meta name="description" content="Shop magnetic chargers, phone stands, watches, bands and more at Choice Mobile.">
+  <link rel="icon" href="./src/assets/choice.svg">
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/choicemobile.css">
+  <link rel="stylesheet" href="./src/styles/store.css">
+  <script type="module" src="./src/scripts/main.js"></script>
+</head>
+<body>
+  <a class="cm-skip" href="#main-body">Skip to main content</a>
+  <header class="cm-header">
+    <div class="cm-navbar">
+      <button class="cm-icon-button cm-menu" type="button" aria-label="Main Menu" aria-controls="cm-menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a class="cm-brand-lockup" href="./index.html"><img src="./src/assets/choice.svg" width="30" height="30" alt="">Choice Mobile</a>
+      <nav aria-label="Main Navigation">
+        <a href="./index.html">Home</a>
+        <a href="./phones.html">Phones</a>
+        <a href="./earbuds.html">Earbuds</a>
+        <a href="./accessories.html" aria-current="page">Accessories</a>
+        <a href="./tvs.html">TVs</a>
+        <a href="./ac.html">Air conditioners</a>
+        <a href="./compare.html">Compare phones</a>
+      </nav>
+      <button class="cm-icon-button cm-find" type="button" aria-label="Search Choice Mobile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button class="cm-icon-button" type="button" id="cm-cart-open" aria-label="Open Choice Mobile shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3"/></svg>
+        <span id="cm-cart-count" hidden>0</span>
+      </button>
+    </div>
+  </header>
+  <main id="main-body" tabindex="-1" class="shop-page accessories">
+    <section class="magnetic-banner">
+      <picture>
+        <source media="(max-width: 760px)" srcset="./src/assets/images/accessories/magnetic-mobile.webp">
+        <img src="./src/assets/images/accessories/magnetic-desktop.webp" alt="A magnetic charging stand, wireless charger and ring stand on Pixel phones">
+      </picture>
+      <div>
+        <h2>Snap on. Power up.</h2>
+        <p>Keep your phone charged, propped up or close at hand with magnetic chargers and stands.</p>
+        <a class="shop-button" href="?category=magnetic#shop">Shop magnetic accessories</a>
+      </div>
+    </section>
+    <section id="shop">
+      <div class="shop-heading">
+        <h1>Accessories</h1>
+        <label>Sort by
+          <select id="gear-sort">
+            <option value="featured">Featured</option>
+            <option value="low">Price, low to high</option>
+            <option value="high">Price, high to low</option>
+            <option value="name">Name, A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="gear-filters" role="group" aria-label="Filter accessories"></div>
+      <div class="gear-grid" aria-live="polite"></div>
+    </section>
+    <aside class="shop-more">
+      <img src="./src/assets/images/accessories/compare.webp" alt="" loading="lazy">
+      <div><h2>Looking for earbuds?</h2><a class="shop-link" href="./earbuds.html">Compare Pixel Buds →</a></div>
+    </aside>
+  </main>
+
+  <footer class="cm-footer">
+    <strong>Choice Mobile</strong>
+    <nav aria-label="Shop Choice Mobile">
+      <a href="./phones.html">All phones</a>
+      <a href="./earbuds.html">Earbuds</a>
+      <a href="./accessories.html">Accessories</a>
+      <a href="./tvs.html">TVs</a>
+      <a href="./ac.html">Air conditioners</a>
+      <a href="./compare.html">Compare phones</a>
+      <a href="./index.html#GStore_Promise_headline">Why Choice Mobile</a>
+    </nav>
+  </footer>
+</body>
+</html>

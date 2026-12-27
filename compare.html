@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare phones — Choice Mobile</title>
+  <meta name="description" content="Choose two phones to compare display, camera, battery, storage and price at Choice Mobile.">
+  <link rel="icon" href="./src/assets/choice.svg">
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/choicemobile.css">
+  <link rel="stylesheet" href="./src/styles/store.css">
+  <link rel="stylesheet" href="./src/styles/compare.css">
+  <script type="module" src="./src/scripts/main.js"></script>
+</head>
+<body>
+  <a class="cm-skip" href="#main-body">Skip to main content</a>
+  <header class="cm-header">
+    <div class="cm-navbar">
+      <button class="cm-icon-button cm-menu" type="button" aria-label="Main Menu" aria-controls="cm-menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a class="cm-brand-lockup" href="./index.html"><img src="./src/assets/choice.svg" width="30" height="30" alt="">Choice Mobile</a>
+      <nav aria-label="Main Navigation">
+        <a href="./index.html">Home</a>
+        <a href="./phones.html">Phones</a>
+        <a href="./earbuds.html">Earbuds</a>
+        <a href="./accessories.html">Accessories</a>
+        <a href="./tvs.html">TVs</a>
+        <a href="./ac.html">Air conditioners</a>
+        <a href="./compare.html" aria-current="page">Compare phones</a>
+      </nav>
+      <button class="cm-icon-button cm-find" type="button" aria-label="Search Choice Mobile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button class="cm-icon-button" type="button" id="cm-cart-open" aria-label="Open Choice Mobile shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3"/></svg>
+        <span id="cm-cart-count" hidden>0</span>
+      </button>
+    </div>
+  </header>
+  <main id="main-body" tabindex="-1" class="shop-page phone-comparison">
+    <h1>Compare phones</h1>
+    <p>Choose two models to see their prices and specs side by side.</p>
+    <div id="phone-pair"></div>
+    <p id="price-gap" role="status"></p>
+    <table id="phone-specs" aria-label="Phone specifications"></table>
+    <a class="shop-link" href="./phones.html">Browse all phones →</a>
+    <dialog id="model-search" aria-labelledby="search-heading">
+      <div class="search-heading">
+        <h2 id="search-heading">Choose a phone</h2>
+        <button class="cm-close-btn" aria-label="Close phone search">×</button>
+      </div>
+      <input type="search" placeholder="Search by brand or model" aria-label="Search by brand or model" autofocus>
+      <div class="model-options"></div>
+    </dialog>
+  </main>
+  <footer class="cm-footer">
+    <strong>Choice Mobile</strong>
+    <nav aria-label="Shop Choice Mobile">
+      <a href="./phones.html">All phones</a>
+      <a href="./earbuds.html">Earbuds</a>
+      <a href="./accessories.html">Accessories</a>
+      <a href="./tvs.html">TVs</a>
+      <a href="./ac.html">Air conditioners</a>
+      <a href="./compare.html">Compare phones</a>
+      <a href="./index.html#GStore_Promise_headline">Why Choice Mobile</a>
+    </nav>
+  </footer>
+</body>
+</html>

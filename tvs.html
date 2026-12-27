@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TVs — Choice Mobile</title>
+  <meta name="description" content="From a 32-inch bedroom screen to a 77-inch home cinema, find a TV for the way you watch.">
+  <link rel="icon" href="./src/assets/choice.svg">
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/choicemobile.css">
+  <link rel="stylesheet" href="./src/styles/store.css">
+  <link rel="stylesheet" href="./src/styles/appliances.css">
+  <script type="module" src="./src/scripts/main.js"></script>
+</head>
+<body>
+  <a class="cm-skip" href="#main-body">Skip to main content</a>
+  <header class="cm-header">
+    <div class="cm-navbar">
+      <button class="cm-icon-button cm-menu" type="button" aria-label="Main Menu" aria-controls="cm-menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a class="cm-brand-lockup" href="./index.html"><img src="./src/assets/choice.svg" width="30" height="30" alt="">Choice Mobile</a>
+      <nav aria-label="Main Navigation">
+        <a href="./index.html">Home</a>
+        <a href="./phones.html">Phones</a>
+        <a href="./earbuds.html">Earbuds</a>
+        <a href="./accessories.html">Accessories</a>
+        <a href="./tvs.html" aria-current="page">TVs</a>
+        <a href="./ac.html">Air conditioners</a>
+        <a href="./compare.html">Compare phones</a>
+      </nav>
+      <button class="cm-icon-button cm-find" type="button" aria-label="Search Choice Mobile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button class="cm-icon-button" type="button" id="cm-cart-open" aria-label="Open Choice Mobile shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3"/></svg>
+        <span id="cm-cart-count" hidden>0</span>
+      </button>
+    </div>
+  </header>
+  <main id="main-body" tabindex="-1" class="shop-page" data-collection="tvs">
+    <section class="appliance-hero">
+      <img src="./src/assets/images/appliances/tv-hero.webp" alt="A mountain sunset on a large TV in a warmly lit living room" fetchpriority="high">
+      <div>
+        <p class="appliance-category">TVs</p>
+        <h1>Make it a movie night.</h1>
+        <p>From a 32-inch bedroom screen to a 77-inch home cinema, find a TV for the way you watch.</p>
+        <div class="appliance-actions">
+          <a class="shop-button" href="#shop">Shop TVs</a>
+          <a class="shop-link" href="#guide">TV buying guide ↓</a>
+        </div>
+      </div>
+    </section>
+    <section id="shop">
+      <h2>Shop TVs</h2>
+      <div class="appliance-grid"></div>
+    </section>
+    <section id="guide" aria-labelledby="guide-heading">
+      <p class="guide-label">TV buying guide</p>
+      <h2 id="guide-heading">From the first match to the last movie.</h2>
+      <div class="guide-layout">
+        <div class="guide-scenes">
+          <img src="./src/assets/images/appliances/tvs.webp" alt="A wall-mounted TV above a low wooden console" width="764" height="508" loading="lazy">
+          <img src="./src/assets/images/appliances/tv-day.webp" alt="A bright room with daylight coming in beside the TV" width="764" height="508" loading="lazy" hidden>
+          <img src="./src/assets/images/appliances/tv-night.webp" alt="A low-lit home cinema with a space scene playing" width="764" height="508" loading="lazy" hidden>
+        </div>
+        <div class="guide-chapters">
+          <details name="chapter" open>
+            <summary><span>01</span>Start with your seat</summary>
+            <p>Before you choose a screen, sit where you usually watch. Mark the width and height of the TV on the wall with removable tape. Can you see the whole picture comfortably?</p>
+            <p>Screen sizes run from corner to corner. Check the full cabinet width and the distance between the feet before buying a stand.</p>
+            <a href="#led" class="shop-link">Shop compact TVs →</a>
+          </details>
+          <details name="chapter">
+            <summary><span>02</span>Watch the afternoon light</summary>
+            <p>An afternoon match can disappear behind the reflection of a bright window. Check the screen position at the time you usually watch sports, with the curtains open.</p>
+            <p>Try a position to the side of the window. For a bright lounge, look for a screen that keeps colors vivid in daylight.</p>
+            <a href="#qled" class="shop-link">Explore QLED →</a>
+          </details>
+          <details name="chapter">
+            <summary><span>03</span>Settle in after dark</summary>
+            <p>When the lights go down, details in a dark scene matter. Look for the edges of a coat in shadow or the stars behind a spacecraft. An OLED screen can switch off individual pixels for deep blacks.</p>
+            <p>Count the devices you plan to connect. A console, streaming box and soundbar can each need an HDMI port.</p>
+            <a href="#oled" class="shop-link">Explore OLED →</a>
+          </details>
+        </div>
+      </div>
+    </section>
+    <aside class="appliance-more">
+      <img src="./src/assets/images/appliances/ac.webp" alt="" loading="lazy" width="764" height="508">
+      <div>
+        <p>More for your home</p>
+        <h2>Air conditioners</h2>
+        <a class="shop-link" href="./ac.html">Explore air conditioners →</a>
+      </div>
+    </aside>
+  </main>
+  <footer class="cm-footer">
+    <strong>Choice Mobile</strong>
+    <nav aria-label="Shop Choice Mobile">
+      <a href="./phones.html">All phones</a>
+      <a href="./earbuds.html">Earbuds</a>
+      <a href="./accessories.html">Accessories</a>
+      <a href="./tvs.html">TVs</a>
+      <a href="./ac.html">Air conditioners</a>
+      <a href="./compare.html">Compare phones</a>
+      <a href="./index.html#GStore_Promise_headline">Why Choice Mobile</a>
+    </nav>
+  </footer>
+</body>
+</html>
